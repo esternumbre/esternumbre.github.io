@@ -116,6 +116,16 @@
     a { text-decoration: none; }
     ul { list-style: none; }
 
+    .survey-cta { display:flex; align-items:center; gap:1.75rem; padding:1.75rem 2rem; background:var(--dark-card); border:1px solid var(--dark-border); border-left:4px solid var(--accent); box-shadow:0 10px 30px rgba(0,0,0,.25); }
+    .survey-cta-icon { flex-shrink:0; width:64px; height:64px; display:grid; place-items:center; background:var(--accent-dim); color:var(--accent-lit); font-size:1.8rem; }
+    .survey-cta-text { flex:1; min-width:0; }
+    .survey-cta-text h2 { font-family:var(--fd); font-size:clamp(1.3rem,2.4vw,1.75rem); color:var(--white); line-height:1.2; margin:0 0 .4rem; }
+    .survey-cta-text p { color:var(--dark-muted); font-size:.92rem; line-height:1.6; margin:0; }
+    .survey-cta-actions { display:flex; gap:.75rem; flex-wrap:wrap; flex-shrink:0; }
+    @media (max-width: 860px) {
+      .survey-cta { flex-direction:column; text-align:center; padding:1.75rem 1.25rem; border-left:1px solid var(--dark-border); border-top:4px solid var(--accent); }
+      .survey-cta-actions { justify-content:center; }
+    }
     :root {
       --dark:        #16120e;
       --dark-card:   #261e15;
@@ -493,6 +503,22 @@
           <div class="badge-dot" aria-hidden="true"></div>
 <span>Web Developer, Vibe Coding Trainer, Computer Literacy Trainer</span>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CTA SURVEI AI (di bawah hero) ═══ -->
+  <section class="max-w-[1200px] mx-auto px-[5%] pb-16 relative z-10" aria-label="Ajakan mengisi survei AI">
+    <div class="survey-cta">
+      <div class="survey-cta-icon" aria-hidden="true"><i class="fa-solid fa-square-poll-vertical"></i></div>
+      <div class="survey-cta-text">
+        <span class="section-label on-dark">Survei sedang berjalan</span>
+        <h2>Survei Penerapan AI (Artificial Intelligence) di Papua</h2>
+        <p>Pernah pakai ChatGPT, Gemini, atau Meta AI di WhatsApp? Bagikan pengalaman Anda. Sekitar 7–10 menit, tanpa nama.</p>
+      </div>
+      <div class="survey-cta-actions">
+        <a href="aisurvey/isi.html?src=web-ester" class="btn btn-primary"><i class="fa-solid fa-pen-to-square"></i> Isi Survei</a>
+        <a href="aisurvey/?src=web-ester" class="btn btn-ghost"><i class="fa-solid fa-chart-column"></i> Lihat Hasil</a>
       </div>
     </div>
   </section>
