@@ -1,5 +1,5 @@
 /* =========================================================
-   Data bersama untuk index.html (form) dan hasil.html (laporan).
+   Data bersama untuk isi.html (form) dan index.html (beranda + laporan hasil).
    Ubah pertanyaan di sini saja agar kedua halaman tetap sinkron.
    ========================================================= */
 
@@ -15,7 +15,7 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx46HwzQD6-OCvpfmSnh
 // Penanggung jawab (PIC) survei, tampil di form dan laporan
 const PIC = { nama: "Ester Numbre", url: "https://esternumbre.github.io/" };
 
-// Target jumlah responden, dipakai untuk statistik capaian di hasil.html
+// Target jumlah responden, dipakai untuk statistik capaian di index.html
 const TARGET_RESPONDEN = 100;
 
 /* ---------- Daftar pertanyaan ---------- */

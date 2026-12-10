@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Survei Teknologi & AI di Jayapura/Papua</title>
+<meta name="description" content="Survei singkat penggunaan teknologi dan kecerdasan buatan (AI) di Jayapura dan Papua.">
+<style>
+  :root {
+    --bg: #f6f3ee;
+    --card: #ffffff;
+    --ink: #1f2a2e;
+    --muted: #5d6b70;
+    --line: #e2ddd4;
+    --accent: #0f6b5c;
+    --accent-soft: #e3f1ee;
+    --warm: #b5651d;
+    --error: #b42318;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    font-size: 16px;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 24px 16px 80px; }
+
+  header.hero {
+    background: linear-gradient(135deg, #0f6b5c 0%, #134e4a 60%, #3b2f1e 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  header.hero::after {
+    content: "";
+    position: absolute; right: -40px; top: -40px;
+    width: 180px; height: 180px; border-radius: 50%;
+    border: 18px solid rgba(255,255,255,.08);
+  }
+  .eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; opacity: .85; margin: 0 0 6px; }
+  header.hero h1 { margin: 0 0 10px; font-size: clamp(22px, 4.5vw, 30px); line-height: 1.2; }
+  header.hero p { margin: 0; opacity: .92; }
+
+  .progress {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--bg);
+    padding: 10px 0 12px;
+  }
+  .progress-bar { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0; background: var(--accent); transition: width .25s ease; }
+  .progress-text { font-size: 13px; color: var(--muted); margin-top: 6px; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .section-title { margin: 28px 0 10px; font-size: 18px; color: var(--accent); }
+  .section-title span { color: var(--warm); margin-right: 6px; }
+
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  legend { font-weight: 600; padding: 0; margin-bottom: 4px; }
+  .qnum { color: var(--accent); margin-right: 4px; }
+  .req { color: var(--error); margin-left: 2px; }
+  .hint { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
+
+  .opt {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+  }
+  .opt:hover { background: #faf8f4; }
+  .opt input { margin-top: 4px; accent-color: var(--accent); width: 18px; height: 18px; flex: none; }
+  .opt:has(input:checked) { background: var(--accent-soft); border-color: var(--accent); }
+  .opt.disabled { opacity: .45; cursor: not-allowed; }
+  .other-input { margin: -2px 0 10px 40px; width: calc(100% - 40px); }
+
+  input[type="text"], textarea {
+    width: 100%;
+    font: inherit;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+  }
+  textarea { min-height: 110px; resize: vertical; }
+  input[type="text"]:focus, textarea:focus, .opt:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  .q.invalid { border-color: var(--error); box-shadow: 0 0 0 1px var(--error) inset; }
+  .err { color: var(--error); font-size: 14px; margin: 6px 0 0; display: none; }
+  .q.invalid .err { display: block; }
+  .hidden { display: none !important; }
+
+  .consent { background: #fffaf2; border-color: #ecd9bd; }
+  .consent blockquote { margin: 0 0 14px; color: var(--ink); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font: inherit; font-weight: 600;
+    padding: 14px 22px;
+    border-radius: 12px;
+    border: 0;
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+    width: 100%;
+  }
+  .btn:hover { filter: brightness(1.08); }
+  .btn[disabled] { opacity: .6; cursor: wait; }
+  .form-msg { margin-top: 12px; font-size: 15px; }
+  .form-msg.error { color: var(--error); }
+
+  .thanks { text-align: center; padding: 40px 24px; }
+  .thanks h2 { color: var(--accent); margin-top: 0; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; line-height: 1.8; }
+  footer a { color: var(--accent); }
+
+  /* PIC survei */
+  header.hero .pic { margin-top: 12px; font-size: 14px; position: relative; z-index: 1; }
+  header.hero .pic a { color: #fff; font-weight: 600; text-underline-offset: 3px; }
+
+  /* Navigasi nomor pertanyaan */
+  .qnav-head { display: none; }
+  .qnav-dots { display: flex; gap: 6px; overflow-x: auto; padding: 8px 2px 4px; scrollbar-width: thin; }
+  .qnav-dots button {
+    flex: none; width: 30px; height: 30px; border-radius: 50%;
+    font: inherit; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums;
+    border: 2px solid var(--line); background: var(--card); color: var(--muted);
+    cursor: pointer; padding: 0; transition: background .15s, border-color .15s, color .15s;
+  }
+  .qnav-dots button:hover { border-color: var(--accent); color: var(--accent); }
+  .qnav-dots button.optional { border-style: dashed; }
+  .qnav-dots button.done { background: var(--accent); border-color: var(--accent); color: #fff; border-style: solid; }
+  .qnav-dots button.skip { opacity: .35; text-decoration: line-through; cursor: default; }
+  .qnav-dots button.bad { border-color: var(--error); color: var(--error); background: #fdecea; }
+  .qnav-dots button.current { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--warm); }
+  .qnav-dots .sec { display: none; }
+  .qnav-legend { display: none; }
+
+  @media (min-width: 1200px) {
+    .qnav {
+      position: fixed; top: 24px; left: calc(50% + 384px); width: 196px;
+      max-height: calc(100vh - 48px); overflow-y: auto;
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px;
+    }
+    .qnav-head { display: block; }
+    .qnav-head b { display: block; font-size: 14px; }
+    .qnav-head .progress-bar { margin: 8px 0 4px; height: 6px; }
+    .qnav-head span { font-size: 12px; color: var(--muted); }
+    .qnav-dots { display: grid; grid-template-columns: repeat(5, 30px); justify-content: space-between; overflow: visible; padding: 4px 0 0; }
+    .qnav-dots .sec { display: block; grid-column: 1 / -1; font-size: 11px; font-weight: 700; color: var(--warm); letter-spacing: .04em; margin-top: 6px; }
+    .qnav-legend { display: grid; gap: 4px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+    .qnav-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--line); margin-right: 6px; vertical-align: -1px; }
+    .qnav-legend i.done { background: var(--accent); border-color: var(--accent); }
+    .qnav-legend i.optional { border-style: dashed; }
+    .qnav-legend i.skip { opacity: .35; }
+  }
+
+  /* ---------- Satu pertanyaan per halaman (tab Alpine.js) ---------- */
+  [x-cloak] { display: none !important; }
+  .q { min-height: 260px; }
+  .q-sec { font-size: 13px; font-weight: 700; color: var(--warm); letter-spacing: .04em; text-transform: uppercase; margin: 0 0 10px; }
+  .q legend { font-size: 18px; line-height: 1.4; margin-bottom: 8px; }
+  .pager { display: flex; gap: 10px; }
+  .pager .btn { flex: 1; }
+  .btn-ghost { background: var(--card); color: var(--accent); border: 1px solid var(--line); }
+  .btn-ghost[disabled] { opacity: .4; cursor: not-allowed; filter: none; }
+  .step-info { text-align: center; font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+  .qnav-dots button[disabled] { cursor: not-allowed; }
+  .qnav-dots .wrapper { display: contents; }
+  .fade-q { animation: fadeQ .22s ease; }
+  @keyframes fadeQ { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .fade-q { animation: none; } }
+</style>
+<script src="pertanyaan.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+</head>
+<body>
+<div class="wrap" x-data="survey()" x-cloak>
+
+  <header class="hero">
+    <p class="eyebrow">Kajian Teknologi & AI · Jayapura/Papua</p>
+    <h1>Bagaimana warga Jayapura dan Papua menggunakan AI?</h1>
+    <p>Sekitar 7–10 menit · 29 pertanyaan · tanpa nama</p>
+    <p class="pic">Penanggung jawab survei: <a class="pic-link" :href="PIC.url" target="_blank" rel="noopener" x-text="PIC.nama">Ester Numbre</a></p>
+  </header>
+
+  <div x-show="!sent" x-ref="top">
+    <div class="progress">
+      <div class="progress-bar" aria-hidden="true"><div class="progress-fill" :style="{ width: pct + '%' }"></div></div>
+      <div class="progress-text" x-text="pct + '% terisi (' + doneCount + ' dari ' + visibleQs.length + ' pertanyaan)'"></div>
+
+      <nav class="qnav" aria-label="Navigasi nomor pertanyaan">
+        <div class="qnav-head">
+          <b>Navigasi pertanyaan</b>
+          <div class="progress-bar" aria-hidden="true"><div class="progress-fill" :style="{ width: pct + '%' }"></div></div>
+          <span x-text="doneCount + ' dari ' + visibleQs.length + ' terisi (' + pct + '%)'"></span>
+        </div>
+        <div class="qnav-dots" role="tablist" x-ref="dots">
+          <button type="button" role="tab" :aria-selected="tab === 'consent'"
+                  :class="{ current: tab === 'consent', done: consent }"
+                  title="Persetujuan" aria-label="Persetujuan" @click="go('consent')">✓</button>
+          <template x-for="item in navItems" :key="item.key">
+            <span class="wrapper">
+              <span class="sec" x-show="item.sec" x-text="item.sec" aria-hidden="true"></span>
+              <button type="button" role="tab" x-show="item.q"
+                      x-text="item.q && item.q.n"
+                      :data-q="item.q && item.q.id"
+                      :aria-selected="item.q && tab === item.q.id"
+                      :class="item.q && dotClass(item.q)"
+                      :title="item.q && dotTitle(item.q)"
+                      :aria-label="item.q && dotTitle(item.q)"
+                      :disabled="item.q && (!consent || !visible(item.q))"
+                      @click="go(item.q.id)"></button>
+            </span>
+          </template>
+        </div>
+        <div class="qnav-legend" aria-hidden="true">
+          <span><i class="done"></i>Sudah dijawab</span>
+          <span><i></i>Belum dijawab</span>
+          <span><i class="optional"></i>Opsional</span>
+          <span><i class="skip"></i>Dilewati otomatis</span>
+        </div>
+      </nav>
+    </div>
+
+    <form novalidate @submit.prevent="submit()" @keydown.enter="onEnter($event)">
+      <!-- Halaman 0: persetujuan -->
+      <section class="card consent q fade-q" role="tabpanel" x-show="tab === 'consent'" :class="{ invalid: err.consent }">
+        <blockquote>
+          Selamat datang! Survei ini ingin mengetahui bagaimana warga Jayapura dan Papua menggunakan teknologi dan
+          kecerdasan buatan (AI), misalnya ChatGPT, Gemini, atau Meta AI di WhatsApp. Anda tidak perlu mencantumkan
+          nama, dan semua jawaban dijaga kerahasiaannya serta hanya dipakai untuk keperluan kajian. Tidak ada jawaban
+          benar atau salah.
+        </blockquote>
+        <p class="hint">Setiap halaman berisi satu pertanyaan. Gunakan tombol <b>Lanjut</b> dan <b>Kembali</b>, atau klik nomor pertanyaan.</p>
+        <label class="opt">
+          <input type="checkbox" x-model="consent" @change="err.consent = false">
+          <span>Saya bersedia mengisi survei ini secara sukarela.</span>
+        </label>
+        <p class="err">Mohon centang persetujuan untuk melanjutkan.</p>
+      </section>
+
+      <!-- Halaman 1..29: satu pertanyaan per halaman -->
+      <template x-for="q in qs" :key="q.id">
+        <section class="card q fade-q" role="tabpanel" :id="'card-' + q.id"
+                 x-show="tab === q.id" :class="{ invalid: err[q.id] }">
+          <p class="q-sec" x-text="q.section + '. ' + q.sectionTitle"></p>
+          <fieldset>
+            <legend>
+              <span class="qnum" x-text="q.n + '.'"></span><span x-text="q.text"></span><span class="req" x-show="q.required" aria-hidden="true">*</span>
+            </legend>
+            <p class="hint" x-show="hintOf(q)" x-text="hintOf(q)"></p>
+
+            <template x-if="q.type === 'textarea'">
+              <textarea :name="q.id" maxlength="2000" placeholder="Tulis jawaban Anda di sini…"
+                        x-model="ans[q.id]" @input="err[q.id] = false"></textarea>
+            </template>
+
+            <template x-if="q.type !== 'textarea'">
+              <div>
+                <template x-for="(opt, i) in q.options" :key="i">
+                  <div>
+                    <label class="opt" :class="{ disabled: blocked(q, opt) }">
+                      <input :type="q.type" :name="q.id" :value="opt"
+                             :checked="isChecked(q, opt)" :disabled="blocked(q, opt)"
+                             @change="choose(q, opt, $event.target.checked)">
+                      <span x-text="opt"></span>
+                    </label>
+                    <template x-if="q.other === opt && isChecked(q, opt)">
+                      <input type="text" class="other-input" maxlength="200" :data-lain="q.id"
+                             :placeholder="q.otherPlaceholder || 'Sebutkan…'" aria-label="Sebutkan lainnya"
+                             x-model="lain[q.id]">
+                    </template>
+                  </div>
+                </template>
+              </div>
+            </template>
+
+            <p class="err" x-text="q.max ? 'Pilih 1 sampai ' + q.max + ' jawaban.' : 'Pertanyaan ini wajib dijawab.'"></p>
+          </fieldset>
+        </section>
+      </template>
+
+      <!-- Honeypot: dibiarkan kosong oleh manusia, biasanya diisi bot -->
+      <div class="hp" aria-hidden="true">
+        <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" x-model="website"></label>
+      </div>
+
+      <div class="pager">
+        <button type="button" class="btn btn-ghost" @click="prev()" :disabled="idx <= 0">← Kembali</button>
+        <button type="button" class="btn" x-show="!isLast" @click="next()" x-text="tab === 'consent' ? 'Mulai →' : 'Lanjut →'"></button>
+        <button type="submit" class="btn" x-show="isLast" :disabled="sending" x-text="sending ? 'Mengirim…' : 'Kirim Jawaban'"></button>
+      </div>
+      <p class="step-info" x-show="tab !== 'consent'" x-text="'Halaman ' + idx + ' dari ' + (steps.length - 1)"></p>
+      <p class="form-msg" :class="{ error: msgErr }" role="status" aria-live="polite" x-text="msg"></p>
+    </form>
+  </div>
+
+  <div class="card thanks" x-show="sent">
+    <h2>Terima kasih!</h2>
+    <p>Jawaban Anda sudah tersimpan. Sebentar lagi Anda diarahkan ke beranda untuk melihat hasil sementara survei.</p>
+    <a class="btn" style="max-width:280px;margin-top:10px;text-decoration:none" :href="berandaUrl(true)">Ke beranda sekarang</a>
+  </div>
+
+  <footer><a :href="berandaUrl(false)">← Lihat hasil sementara survei</a><br>
+    Data hanya dipakai untuk keperluan kajian dan tidak dibagikan dalam bentuk identitas pribadi.<br>
+    PIC: <a class="pic-link" :href="PIC.url" target="_blank" rel="noopener" x-text="PIC.nama">Ester Numbre</a>
+    (<a href="https://wa.me/6281247797865" target="_blank" rel="noopener">+62 812-4779-7865</a>)<br>
+    Powered by <a href="https://nokensoft.com" target="_blank" rel="noopener">Nokensoft.com</a></footer>
+</div>
+
+<script>
+function survey() {
+  // Ratakan SECTIONS menjadi daftar pertanyaan bernomor
+  const qs = [];
+  const navItems = [];
+  let n = 0;
+  SECTIONS.forEach(sec => {
+    navItems.push({ key: "sec-" + sec.code, sec: sec.code + ". " + sec.title });
+    sec.questions.forEach(q => {
+      const item = Object.assign({}, q, { n: ++n, section: sec.code, sectionTitle: sec.title });
+      qs.push(item);
+      navItems.push({ key: q.id, q: item });
+    });
+  });
+  const ans = {}, lain = {}, err = { consent: false };
+  qs.forEach(q => { ans[q.id] = q.type === "checkbox" ? [] : ""; err[q.id] = false; if (q.other) lain[q.id] = ""; });
+
+  return {
+    qs, navItems, ans, lain, err,
+    consent: false, website: "", tab: "consent",
+    sending: false, sent: false, msg: "", msgErr: false, _t: null,
+
+    init() {
+      try {
+        if (localStorage.getItem("survei_ai_papua_terkirim"))
+          this.msg = "Perangkat ini sudah pernah mengirim jawaban. Jika Anda orang yang berbeda, silakan lanjut mengisi.";
+      } catch (_) {}
+      this.$watch("tab", () => this.$nextTick(() => this.afterTab()));
+    },
+
+    /* ---------- Logika lompatan ---------- */
+    get aiUser() { const v = this.ans.q8; return !(v.length === 1 && v[0] === NEVER_AI); },
+    get worker() { return this.ans.q15 !== NOT_WORKING; },
+    visible(q) {
+      if (q.aiUser && !this.aiUser) return false;
+      if (q.worker && !this.worker) return false;
+      return true;
+    },
+    get visibleQs() { return this.qs.filter(q => this.visible(q)); },
+    get steps() { return ["consent"].concat(this.visibleQs.map(q => q.id)); },
+    get idx() { return this.steps.indexOf(this.tab); },
+    get isLast() { return this.idx === this.steps.length - 1; },
+
+    /* ---------- Status jawaban ---------- */
+    count(q) { const v = this.ans[q.id]; return q.type === "checkbox" ? v.length : (String(v).trim() ? 1 : 0); },
+    answered(q) { return this.count(q) > 0; },
+    valid(q) {
+      const c = this.count(q);
+      if (q.required && c === 0) return false;
+      if (q.max && c > q.max) return false;
+      return true;
+    },
+    get doneCount() { return this.visibleQs.filter(q => this.answered(q)).length; },
+    get pct() { const t = this.visibleQs.length; return t ? Math.round(this.doneCount / t * 100) : 0; },
+    hintOf(q) {
+      if (q.hint) return q.hint;
+      return q.type === "checkbox" ? "Boleh pilih lebih dari satu." : q.type === "radio" ? "Pilih satu." : "";
+    },
+
+    /* ---------- Pilihan ---------- */
+    isChecked(q, opt) { return q.type === "checkbox" ? this.ans[q.id].includes(opt) : this.ans[q.id] === opt; },
+    blocked(q, opt) { return !!q.max && !this.isChecked(q, opt) && this.ans[q.id].length >= q.max; },
+    choose(q, opt, on) {
+      if (q.type === "radio") {
+        this.ans[q.id] = opt;
+      } else {
+        let v = this.ans[q.id].filter(x => x !== opt);
+        if (on) {
+          if (q.exclusive && opt === q.exclusive) v = [];               // "Belum pernah menggunakan AI" menghapus pilihan lain
+          else if (q.exclusive) v = v.filter(x => x !== q.exclusive);  // pilihan lain menghapus opsi eksklusif
+          v.push(opt);
+        }
+        this.ans[q.id] = q.options.filter(o => v.includes(o));         // simpan sesuai urutan opsi
+      }
+      this.err[q.id] = false;
+      this.msgErr = false; this.msg = "";
+      if (q.other && opt === q.other && on !== false) {
+        this.$nextTick(() => { const t = this.$root.querySelector(`[data-lain="${q.id}"]`); if (t) t.focus(); });
+      } else if (q.type === "radio" && !this.isLast) {
+        // pertanyaan pilihan tunggal: otomatis pindah ke halaman berikutnya
+        clearTimeout(this._t);
+        this._t = setTimeout(() => { if (this.tab === q.id) this.next(); }, 350);
+      }
+    },
+
+    /* ---------- Navigasi tab ---------- */
+    go(id) {
+      clearTimeout(this._t);
+      if (id !== "consent" && !this.consent) { this.err.consent = true; return; }
+      this.tab = id;
+    },
+    next() {
+      clearTimeout(this._t);
+      if (this.tab === "consent") {
+        if (!this.consent) { this.err.consent = true; return; }
+      } else {
+        const q = this.qs.find(x => x.id === this.tab);
+        if (!this.valid(q)) { this.err[q.id] = true; return; }
+      }
+      if (!this.isLast) this.tab = this.steps[this.idx + 1];
+    },
+    prev() {
+      clearTimeout(this._t);
+      if (this.idx > 0) this.tab = this.steps[this.idx - 1];
+    },
+    onEnter(e) {
+      if (["TEXTAREA", "BUTTON", "A"].includes(e.target.tagName)) return;
+      e.preventDefault();
+      if (this.isLast) this.submit(); else this.next();
+    },
+    afterTab() {
+      // pastikan pertanyaan terlihat dan nomor aktif tergeser ke tengah (layar kecil)
+      const top = this.$refs.top;
+      if (top && top.getBoundingClientRect().top < 0) top.scrollIntoView({ behavior: "smooth", block: "start" });
+      const dots = this.$refs.dots;
+      const b = dots && dots.querySelector("button.current");
+      if (b && dots.scrollWidth > dots.clientWidth) {
+        dots.scrollTo({ left: b.offsetLeft - dots.clientWidth / 2 + b.offsetWidth / 2, behavior: "smooth" });
+      }
+    },
+    dotClass(q) {
+      const vis = this.visible(q), ok = vis && this.answered(q);
+      return {
+        current: this.tab === q.id,
+        skip: !vis,
+        done: ok,
+        bad: vis && this.err[q.id] && !ok,
+        optional: vis && !q.required,
+      };
+    },
+    dotTitle(q) {
+      const vis = this.visible(q), ok = vis && this.answered(q);
+      const s = !vis ? "dilewati otomatis" : ok ? "sudah dijawab" : this.err[q.id] ? "wajib dijawab"
+              : q.required ? "belum dijawab" : "opsional, belum dijawab";
+      return "Pertanyaan " + q.n + ": " + s;
+    },
+
+    /* ---------- Kirim ---------- */
+    payload() {
+      const d = new URLSearchParams();
+      d.append("website", this.website); // honeypot
+      d.append("sumber", new URLSearchParams(location.search).get("src") || "langsung");
+      this.qs.forEach(q => {
+        let v;
+        if (!this.visible(q)) v = "(dilewati)";
+        else if (q.type === "textarea") v = this.ans[q.id].trim();
+        else v = [].concat(this.ans[q.id]).filter(Boolean).map(o => {
+          if (q.other && o === q.other) { const x = (this.lain[q.id] || "").trim(); return x ? o + ": " + x : o; }
+          return o;
+        }).join("; ");
+        d.append(q.id, v);
+      });
+      return d;
+    },
+    async submit() {
+      clearTimeout(this._t);
+      if (!this.isLast) return this.next();
+      // validasi semua halaman; lompat ke pertanyaan pertama yang belum valid
+      if (!this.consent) { this.err.consent = true; this.tab = "consent"; return; }
+      const bad = this.visibleQs.filter(q => !this.valid(q));
+      bad.forEach(q => { this.err[q.id] = true; });
+      if (bad.length) {
+        this.msgErr = true;
+        this.msg = "Masih ada pertanyaan wajib yang belum dijawab (nomor bertanda merah).";
+        this.tab = bad[0].id;
+        return;
+      }
+      if (!SCRIPT_URL || SCRIPT_URL.startsWith("PASTE_")) {
+        this.msgErr = true;
+        this.msg = "Form belum terhubung ke spreadsheet. Isi SCRIPT_URL di file pertanyaan.js.";
+        return;
+      }
+      this.sending = true; this.msg = ""; this.msgErr = false;
+      try {
+        const res = await fetch(SCRIPT_URL, { method: "POST", body: this.payload() });
+        const json = await res.json().catch(() => ({ ok: res.ok }));
+        if (!json.ok) throw new Error(json.error || "Gagal menyimpan");
+        try { localStorage.setItem("survei_ai_papua_terkirim", new Date().toISOString()); } catch (_) {}
+        this.sent = true;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        // kembali ke beranda (rekap hasil) setelah ucapan terima kasih terbaca sebentar
+        setTimeout(() => { location.href = this.berandaUrl(true); }, 2500);
+      } catch (e) {
+        console.error(e);
+        this.msgErr = true;
+        this.msg = "Maaf, jawaban belum terkirim. Periksa koneksi internet Anda lalu coba lagi.";
+      } finally {
+        this.sending = false;
+      }
+    },
+
+    /* ---------- Beranda ---------- */
+    berandaUrl(terkirim) {
+      const u = new URL("index.html", location.href);
+      const src = new URLSearchParams(location.search).get("src");
+      if (src) u.searchParams.set("src", src);
+      if (terkirim) u.searchParams.set("terkirim", "1");
+      return u.pathname + u.search;
+    },
+
+    /* ---------- Bagikan ---------- */
+    async share() {
+      const url = location.origin + location.pathname;
+      const text = "Ayo isi survei singkat tentang penggunaan AI di Jayapura/Papua (7–10 menit, tanpa nama):";
+      if (navigator.share) {
+        try { await navigator.share({ title: document.title, text, url }); } catch (_) {}
+      } else {
+        window.open("https://wa.me/?text=" + encodeURIComponent(text + " " + url), "_blank");
+      }
+    },
+  };
+}
+</script>
+</body>
+</html>

@@ -8,8 +8,8 @@
 const SPREADSHEET_ID = '1cRjo19_Xqm62ndoRoX4hPINc4VUNRElIO2XyM47ekb0';
 const SHEET_NAME = 'Jawaban';
 
-// Isi dengan kata sandi bebas jika laporan hasil.html tidak boleh dibuka umum.
-// Lalu buka laporan dengan alamat: hasil.html?kunci=KATA_SANDI
+// Isi dengan kata sandi bebas jika laporan (index.html) tidak boleh dibuka umum.
+// Lalu buka laporan dengan alamat: index.html?kunci=KATA_SANDI
 const KUNCI_HASIL = '';
 // Lama data laporan disimpan di cache (detik) agar spreadsheet tidak dibaca terus-menerus.
 const CACHE_DETIK = 300;
@@ -71,7 +71,7 @@ function doPost(e) {
 }
 
 // GET tanpa parameter  : cek apakah skrip aktif.
-// GET ?aksi=hasil      : data jawaban untuk hasil.html (sudah dianonimkan).
+// GET ?aksi=hasil      : data jawaban untuk laporan di index.html (sudah dianonimkan).
 function doGet(e) {
   const p = (e && e.parameter) || {};
   if (p.aksi === 'hasil') return hasil_(p);
