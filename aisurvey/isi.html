@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Survei Teknologi & AI di Jayapura/Papua</title>
+<title>Survei Penerapan AI (Artificial Intelligence) di Papua</title>
 <meta name="description" content="Survei singkat penggunaan teknologi dan kecerdasan buatan (AI) di Jayapura dan Papua.">
 <style>
   :root {
@@ -196,8 +196,8 @@
 <div class="wrap" x-data="survey()" x-cloak>
 
   <header class="hero">
-    <p class="eyebrow">Kajian Teknologi & AI · Jayapura/Papua</p>
-    <h1>Bagaimana warga Jayapura dan Papua menggunakan AI?</h1>
+    <p class="eyebrow">Survei daring · Jayapura &amp; Papua</p>
+    <h1>Survei Penerapan AI (Artificial Intelligence) di Papua</h1>
     <p>Sekitar 7–10 menit · 29 pertanyaan · tanpa nama</p>
     <p class="pic">Penanggung jawab survei: <a class="pic-link" :href="PIC.url" target="_blank" rel="noopener" x-text="PIC.nama">Ester Numbre</a></p>
   </header>
@@ -530,7 +530,7 @@ function survey() {
     /* ---------- Bagikan ---------- */
     async share() {
       const url = location.origin + location.pathname;
-      const text = "Ayo isi survei singkat tentang penggunaan AI di Jayapura/Papua (7–10 menit, tanpa nama):";
+      const text = "Ayo isi Survei Penerapan AI (Artificial Intelligence) di Papua. Sekitar 7–10 menit, tanpa nama:";
       if (navigator.share) {
         try { await navigator.share({ title: document.title, text, url }); } catch (_) {}
       } else {

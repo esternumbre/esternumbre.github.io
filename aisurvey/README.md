@@ -1,4 +1,4 @@
-# Survei Teknologi & AI di Jayapura/Papua
+# Survei Penerapan AI (Artificial Intelligence) di Papua
 
 Form survei statis untuk GitHub Pages. Setiap jawaban disimpan ke Google Spreadsheet melalui Google Apps Script, lalu ditampilkan sebagai rekap hasil (diagram dan tabel) di beranda `index.html`.
 

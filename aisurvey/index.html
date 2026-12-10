@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Survei AI Jayapura & Papua: Hasil Sementara</title>
-<meta name="description" content="Rekap hasil sementara Survei Teknologi & AI di Jayapura/Papua, lengkap dengan diagram dan tabel. Ikut isi survei, 7–10 menit, tanpa nama.">
+<title>Survei Penerapan AI (Artificial Intelligence) di Papua: Hasil Sementara</title>
+<meta name="description" content="Rekap hasil sementara Survei Penerapan AI (Artificial Intelligence) di Papua, lengkap dengan diagram dan tabel. Ikut isi survei, 7–10 menit, tanpa nama.">
 <style>
   :root {
     color-scheme: light;
@@ -215,8 +215,8 @@
 <div class="wrap">
 
   <header class="hero">
-    <p class="eyebrow">Hasil Sementara · Kajian Teknologi & AI · Jayapura/Papua</p>
-    <h1>Bagaimana warga Jayapura dan Papua menggunakan AI?</h1>
+    <p class="eyebrow">Hasil Sementara · Jayapura &amp; Papua</p>
+    <h1>Survei Penerapan AI (Artificial Intelligence) di Papua</h1>
     <p id="heroSub">Memuat data…</p>
     <div class="cta-row no-print">
       <a class="btn-cta survey-link" href="isi.html">Isi Survei →</a>
@@ -834,7 +834,7 @@ if (params.has("terkirim")) {
 }
 document.getElementById("shareBtn").addEventListener("click", async () => {
   const url = new URL("isi.html", location.href).href;
-  const text = "Ayo isi survei singkat tentang penggunaan AI di Jayapura/Papua (7–10 menit, tanpa nama):";
+  const text = "Ayo isi Survei Penerapan AI (Artificial Intelligence) di Papua. Sekitar 7–10 menit, tanpa nama:";
   if (navigator.share) {
     try { await navigator.share({ title: document.title, text, url }); } catch (_) {}
   } else {

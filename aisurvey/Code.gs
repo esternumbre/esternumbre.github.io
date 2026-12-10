@@ -1,5 +1,5 @@
 /**
- * Google Apps Script — penerima jawaban Survei Teknologi & AI di Jayapura/Papua
+ * Google Apps Script — penerima jawaban Survei Penerapan AI (Artificial Intelligence) di Papua
  * Menyimpan setiap jawaban sebagai satu baris di sheet "Jawaban".
  *
  * Cara pasang: lihat README.md.
