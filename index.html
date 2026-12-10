@@ -125,6 +125,8 @@
     @media (max-width: 860px) {
       .survey-cta { flex-direction:column; text-align:center; padding:1.75rem 1.25rem; border-left:1px solid var(--dark-border); border-top:4px solid var(--accent); }
       .survey-cta-actions { justify-content:center; }
+      .survey-cta { gap:1rem; padding:1.4rem 1.1rem; }
+      .survey-cta-icon { display:none; }
     }
     :root {
       --dark:        #16120e;
@@ -424,14 +426,17 @@
       .hero-sub { max-width: 100%; }
       .hero-cta { justify-content: center; }
       .hero-image-wrap { order: -1; }
-      .hero-img-frame { width: 220px !important; height: 270px !important; }
+      .hero-grid { gap: 1.5rem !important; padding-top: 84px !important; padding-bottom: 1.5rem !important; }
+      .hero-img-frame { width: 150px !important; height: 185px !important; margin-bottom: 1.6rem; }
+      .hero-badge { left: 50%; bottom: -1.6rem; transform: translateX(-50%); width: max-content; max-width: min(300px, 86vw); padding: 7px 12px; gap: 8px; }
+      .hero-badge span { font-size: 0.68rem; line-height: 1.35; text-align: left; }
+      .hero-title { font-size: 2.5rem !important; }
+      .hero-sub { margin-bottom: 1.5rem !important; line-height: 1.65 !important; }
       .about-grid { grid-template-columns: 1fr !important; }
       .about-img { aspect-ratio: 3/2 !important; }
       .skills-grid { grid-template-columns: repeat(2, 1fr) !important; }
       .projects-grid { grid-template-columns: 1fr !important; }
       .contact-grid { grid-template-columns: 1fr !important; }
-      .easysyntax-inner { flex-direction: column !important; text-align: center; }
-      .easysyntax-inner img { margin: 0 auto; }
     }
     @media (max-width: 480px) {
       .skills-grid { grid-template-columns: 1fr !important; }
@@ -477,7 +482,7 @@
 
 <!-- ═══ HERO ═══ -->
 <div id="home-wrap">
-  <section id="home" class="hero-grid min-h-screen grid grid-cols-2 gap-16 items-center max-w-[1200px] mx-auto px-[5%] pt-[100px] pb-20 relative z-10" aria-label="Halaman utama">
+  <section id="home" class="hero-grid grid grid-cols-2 gap-16 items-center max-w-[1200px] mx-auto px-[5%] pt-[104px] pb-10 relative z-10" aria-label="Halaman utama">
     <div>
       <span class="hero-label">Junior Web Developer & Designer</span>
       <h1 class="hero-title">
@@ -752,25 +757,6 @@
 </div>
 
 </main>
-
-<!-- ═══ EASYSYNTAX CTA ═══ -->
-<div class="has-grid-dark" style="background:var(--dark);">
-  <section class="max-w-[1200px] mx-auto px-[5%] py-16 fade-in" aria-label="EasySyntax Promo">
-    <div class="easysyntax-inner flex items-center gap-10 p-8 border border-[--dark-border] shadow-lg" style="background:var(--dark-card);">
-      <img src="https://easysyntax.net/img/logo.svg" alt="Logo EasySyntax" class="w-24 h-24 object-contain flex-shrink-0" loading="lazy" />
-      <div class="flex-1">
-        <span class="section-label on-dark">Direkomendasikan</span>
-        <h2 class="font-display text-2xl text-white mb-2" style="font-family:var(--fd);">EasySyntax</h2>
-        <p class="text-[--dark-muted] text-sm leading-relaxed max-w-lg">
-          Platform belajar pemrograman berbahasa Indonesia yang dirancang untuk pemula. Pelajari HTML, CSS, JavaScript, dan banyak lagi dengan tutorial interaktif dan proyek nyata.
-        </p>
-      </div>
-      <a href="https://easysyntax.net/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm flex-shrink-0">
-        <i class="fa-solid fa-arrow-up-right-from-square"></i> Kunjungi EasySyntax
-      </a>
-    </div>
-  </section>
-</div>
 
 <!-- ═══ FOOTER ═══ -->
 <footer role="contentinfo" class="has-grid-dark">

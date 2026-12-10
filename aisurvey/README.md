@@ -49,7 +49,7 @@ const SCRIPT_URL = "PASTE_URL_WEB_APP_DI_SINI";
 
 Buka https://esternumbre.github.io/aisurvey/. Isinya:
 
-- **Capaian target responden**: jumlah terkumpul dibanding target 100, sisa responden, jawaban hari ini dan 7 hari terakhir, rata-rata per hari, serta perkiraan tanggal target tercapai.
+- **Capaian target responden**: jumlah terkumpul dibanding target 1.000, sisa responden, jawaban hari ini dan 7 hari terakhir, rata-rata per hari, serta perkiraan tanggal target tercapai.
 - Angka utama (jumlah responden, % pengguna AI, dan lainnya) beserta **ringkasan temuan** yang ditulis otomatis dari data.
 - Tren jumlah jawaban per hari dan perbandingan saluran penyebaran (`?src=`).
 - **Analisa silang**: penggunaan AI menurut usia dan pekerjaan, kualitas internet menurut domisili, kebiasaan memeriksa jawaban AI menurut usia.

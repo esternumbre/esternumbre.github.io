@@ -16,7 +16,7 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx46HwzQD6-OCvpfmSnh
 const PIC = { nama: "Ester Numbre", url: "https://esternumbre.github.io/" };
 
 // Target jumlah responden, dipakai untuk statistik capaian di index.html
-const TARGET_RESPONDEN = 100;
+const TARGET_RESPONDEN = 1000;
 
 /* ---------- Daftar pertanyaan ---------- */
 const AGREE4 = ["Sangat tidak setuju", "Tidak setuju", "Setuju", "Sangat setuju"];
