@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Survei Teknologi & AI di Jayapura/Papua</title>
+<meta name="description" content="Survei singkat penggunaan teknologi dan kecerdasan buatan (AI) di Jayapura dan Papua.">
+<style>
+  :root {
+    --bg: #f6f3ee;
+    --card: #ffffff;
+    --ink: #1f2a2e;
+    --muted: #5d6b70;
+    --line: #e2ddd4;
+    --accent: #0f6b5c;
+    --accent-soft: #e3f1ee;
+    --warm: #b5651d;
+    --error: #b42318;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    font-size: 16px;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 24px 16px 80px; }
+
+  header.hero {
+    background: linear-gradient(135deg, #0f6b5c 0%, #134e4a 60%, #3b2f1e 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  header.hero::after {
+    content: "";
+    position: absolute; right: -40px; top: -40px;
+    width: 180px; height: 180px; border-radius: 50%;
+    border: 18px solid rgba(255,255,255,.08);
+  }
+  .eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; opacity: .85; margin: 0 0 6px; }
+  header.hero h1 { margin: 0 0 10px; font-size: clamp(22px, 4.5vw, 30px); line-height: 1.2; }
+  header.hero p { margin: 0; opacity: .92; }
+
+  .progress {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--bg);
+    padding: 10px 0 12px;
+  }
+  .progress-bar { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0; background: var(--accent); transition: width .25s ease; }
+  .progress-text { font-size: 13px; color: var(--muted); margin-top: 6px; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .section-title { margin: 28px 0 10px; font-size: 18px; color: var(--accent); }
+  .section-title span { color: var(--warm); margin-right: 6px; }
+
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  legend { font-weight: 600; padding: 0; margin-bottom: 4px; }
+  .qnum { color: var(--accent); margin-right: 4px; }
+  .req { color: var(--error); margin-left: 2px; }
+  .hint { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
+
+  .opt {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+  }
+  .opt:hover { background: #faf8f4; }
+  .opt input { margin-top: 4px; accent-color: var(--accent); width: 18px; height: 18px; flex: none; }
+  .opt:has(input:checked) { background: var(--accent-soft); border-color: var(--accent); }
+  .opt.disabled { opacity: .45; cursor: not-allowed; }
+  .other-input { margin: -2px 0 10px 40px; width: calc(100% - 40px); }
+
+  input[type="text"], textarea {
+    width: 100%;
+    font: inherit;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+  }
+  textarea { min-height: 110px; resize: vertical; }
+  input[type="text"]:focus, textarea:focus, .opt:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  .q.invalid { border-color: var(--error); box-shadow: 0 0 0 1px var(--error) inset; }
+  .err { color: var(--error); font-size: 14px; margin: 6px 0 0; display: none; }
+  .q.invalid .err { display: block; }
+  .hidden { display: none !important; }
+
+  .consent { background: #fffaf2; border-color: #ecd9bd; }
+  .consent blockquote { margin: 0 0 14px; color: var(--ink); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font: inherit; font-weight: 600;
+    padding: 14px 22px;
+    border-radius: 12px;
+    border: 0;
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+    width: 100%;
+  }
+  .btn:hover { filter: brightness(1.08); }
+  .btn[disabled] { opacity: .6; cursor: wait; }
+  .form-msg { margin-top: 12px; font-size: 15px; }
+  .form-msg.error { color: var(--error); }
+
+  .thanks { text-align: center; padding: 40px 24px; }
+  .thanks h2 { color: var(--accent); margin-top: 0; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
+  footer a { color: var(--accent); }
+
+  /* PIC survei */
+  header.hero .pic { margin-top: 12px; font-size: 14px; position: relative; z-index: 1; }
+  header.hero .pic a { color: #fff; font-weight: 600; text-underline-offset: 3px; }
+
+  /* Navigasi nomor pertanyaan */
+  .qnav-head { display: none; }
+  .qnav-dots { display: flex; gap: 6px; overflow-x: auto; padding: 8px 2px 4px; scrollbar-width: thin; }
+  .qnav-dots button {
+    flex: none; width: 30px; height: 30px; border-radius: 50%;
+    font: inherit; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums;
+    border: 2px solid var(--line); background: var(--card); color: var(--muted);
+    cursor: pointer; padding: 0; transition: background .15s, border-color .15s, color .15s;
+  }
+  .qnav-dots button:hover { border-color: var(--accent); color: var(--accent); }
+  .qnav-dots button.optional { border-style: dashed; }
+  .qnav-dots button.done { background: var(--accent); border-color: var(--accent); color: #fff; border-style: solid; }
+  .qnav-dots button.skip { opacity: .35; text-decoration: line-through; cursor: default; }
+  .qnav-dots button.bad { border-color: var(--error); color: var(--error); background: #fdecea; }
+  .qnav-dots button.current { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--warm); }
+  .qnav-dots .sec { display: none; }
+  .qnav-legend { display: none; }
+
+  @media (min-width: 1200px) {
+    .qnav {
+      position: fixed; top: 24px; left: calc(50% + 384px); width: 196px;
+      max-height: calc(100vh - 48px); overflow-y: auto;
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px;
+    }
+    .qnav-head { display: block; }
+    .qnav-head b { display: block; font-size: 14px; }
+    .qnav-head .progress-bar { margin: 8px 0 4px; height: 6px; }
+    .qnav-head span { font-size: 12px; color: var(--muted); }
+    .qnav-dots { display: grid; grid-template-columns: repeat(5, 30px); justify-content: space-between; overflow: visible; padding: 4px 0 0; }
+    .qnav-dots .sec { display: block; grid-column: 1 / -1; font-size: 11px; font-weight: 700; color: var(--warm); letter-spacing: .04em; margin-top: 6px; }
+    .qnav-legend { display: grid; gap: 4px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+    .qnav-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--line); margin-right: 6px; vertical-align: -1px; }
+    .qnav-legend i.done { background: var(--accent); border-color: var(--accent); }
+    .qnav-legend i.optional { border-style: dashed; }
+    .qnav-legend i.skip { opacity: .35; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="eyebrow">Kajian Teknologi & AI · Jayapura/Papua</p>
+    <h1>Bagaimana warga Jayapura dan Papua menggunakan AI?</h1>
+    <p>Sekitar 7–10 menit · 29 pertanyaan · tanpa nama</p>
+    <p class="pic">Penanggung jawab survei: <a class="pic-link" href="https://esternumbre.github.io/" target="_blank" rel="noopener">Ester Numbre</a></p>
+  </header>
+
+  <div id="formArea">
+    <div class="progress">
+      <div class="progress-bar" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-text" id="progressText">0% terisi</div>
+      <nav class="qnav" id="qnav" aria-label="Navigasi nomor pertanyaan">
+        <div class="qnav-head">
+          <b>Navigasi pertanyaan</b>
+          <div class="progress-bar" aria-hidden="true"><div class="progress-fill" id="navFill"></div></div>
+          <span id="navText">0 dari 0 terisi</span>
+        </div>
+        <div class="qnav-dots" id="navDots"></div>
+        <div class="qnav-legend" aria-hidden="true">
+          <span><i class="done"></i>Sudah dijawab</span>
+          <span><i></i>Belum dijawab</span>
+          <span><i class="optional"></i>Opsional</span>
+          <span><i class="skip"></i>Dilewati otomatis</span>
+        </div>
+      </nav>
+    </div>
+
+    <form id="surveyForm" novalidate>
+      <div class="card consent q" id="q-consent">
+        <blockquote>
+          Selamat datang! Survei ini ingin mengetahui bagaimana warga Jayapura dan Papua menggunakan teknologi dan
+          kecerdasan buatan (AI), misalnya ChatGPT, Gemini, atau Meta AI di WhatsApp. Anda tidak perlu mencantumkan
+          nama, dan semua jawaban dijaga kerahasiaannya serta hanya dipakai untuk keperluan kajian. Tidak ada jawaban
+          benar atau salah.
+        </blockquote>
+        <label class="opt">
+          <input type="checkbox" name="consent" value="Ya">
+          <span>Saya bersedia mengisi survei ini secara sukarela.</span>
+        </label>
+        <p class="err">Mohon centang persetujuan untuk melanjutkan.</p>
+      </div>
+
+      <div id="questions"></div>
+
+      <!-- Honeypot: dibiarkan kosong oleh manusia, biasanya diisi bot -->
+      <div class="hp" aria-hidden="true">
+        <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      </div>
+
+      <button type="submit" class="btn" id="submitBtn">Kirim Jawaban</button>
+      <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+
+  <div class="card thanks hidden" id="thanks">
+    <h2>Terima kasih!</h2>
+    <p>Jawaban Anda sudah tersimpan. Bantu kajian ini dengan membagikan tautan survei ke teman, keluarga, atau komunitas Anda di Papua.</p>
+    <button type="button" class="btn" id="shareBtn" style="max-width:280px;margin-top:10px">Bagikan Survei</button>
+  </div>
+
+  <footer>Data hanya dipakai untuk keperluan kajian dan tidak dibagikan dalam bentuk identitas pribadi.<br>
+    Penanggung jawab survei: <a class="pic-link" href="https://esternumbre.github.io/" target="_blank" rel="noopener">Ester Numbre</a></footer>
+</div>
+
+<script src="pertanyaan.js"></script>
+<script>
+
+/* ---------- Render ---------- */
+const container = document.getElementById("questions");
+const ALL_Q = [];
+let counter = 0;
+
+function el(tag, attrs = {}, children = []) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") n.className = v;
+    else if (k === "text") n.textContent = v;
+    else n.setAttribute(k, v);
+  }
+  for (const c of [].concat(children)) if (c) n.appendChild(c);
+  return n;
+}
+
+SECTIONS.forEach(sec => {
+  const h = el("h2", { class: "section-title", id: "sec-" + sec.code });
+  h.appendChild(el("span", { text: sec.code + "." }));
+  h.appendChild(document.createTextNode(sec.title));
+  container.appendChild(h);
+
+  sec.questions.forEach(q => {
+    counter++;
+    q.n = counter;
+    q.section = sec.code;
+    ALL_Q.push(q);
+
+    const card = el("div", { class: "card q", id: "card-" + q.id });
+    const fs = el("fieldset");
+    const legend = el("legend");
+    legend.appendChild(el("span", { class: "qnum", text: q.n + "." }));
+    legend.appendChild(document.createTextNode(q.text));
+    if (q.required) legend.appendChild(el("span", { class: "req", text: "*", "aria-hidden": "true" }));
+    fs.appendChild(legend);
+
+    let hint = q.hint || (q.type === "checkbox" ? "Boleh pilih lebih dari satu." : q.type === "radio" ? "Pilih satu." : "");
+    if (q.type === "checkbox" && q.hint) hint = q.hint;
+    if (hint) fs.appendChild(el("p", { class: "hint", text: hint }));
+
+    if (q.type === "textarea") {
+      fs.appendChild(el("textarea", { name: q.id, maxlength: "2000", placeholder: "Tulis jawaban Anda di sini…" }));
+    } else {
+      q.options.forEach((opt, i) => {
+        const inputId = q.id + "_" + i;
+        const input = el("input", { type: q.type, name: q.id, value: opt, id: inputId });
+        const lab = el("label", { class: "opt", for: inputId });
+        lab.appendChild(input);
+        lab.appendChild(el("span", { text: opt }));
+        fs.appendChild(lab);
+        if (q.other && opt === q.other) {
+          const t = el("input", { type: "text", class: "other-input hidden", name: q.id + "_lain",
+            placeholder: q.otherPlaceholder || "Sebutkan…", maxlength: "200", "aria-label": "Sebutkan lainnya" });
+          fs.appendChild(t);
+        }
+      });
+    }
+    fs.appendChild(el("p", { class: "err", text: q.max ? "Pilih 1 sampai " + q.max + " jawaban." : "Pertanyaan ini wajib dijawab." }));
+    card.appendChild(fs);
+    container.appendChild(card);
+  });
+});
+
+/* ---------- PIC ---------- */
+document.querySelectorAll(".pic-link").forEach(a => { a.textContent = PIC.nama; a.href = PIC.url; });
+
+/* ---------- Navigasi bulatan nomor ---------- */
+const navDots = document.getElementById("navDots");
+const NAV = {};
+SECTIONS.forEach(sec => {
+  navDots.appendChild(el("span", { class: "sec", text: sec.code + ". " + sec.title, "aria-hidden": "true" }));
+  sec.questions.forEach(q => {
+    const b = el("button", { type: "button", text: String(q.n), "data-q": q.id });
+    b.addEventListener("click", () => {
+      if (b.classList.contains("skip")) return;
+      const card = document.getElementById("card-" + q.id);
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+      const first = card.querySelector("input, textarea");
+      if (first) first.focus({ preventScroll: true });
+    });
+    NAV[q.id] = b;
+    navDots.appendChild(b);
+  });
+});
+
+function updateNav(done, total) {
+  ALL_Q.forEach(q => {
+    const b = NAV[q.id];
+    const vis = isVisible(q);
+    const ok = vis && answered(q);
+    const bad = vis && document.getElementById("card-" + q.id).classList.contains("invalid");
+    b.classList.toggle("skip", !vis);
+    b.classList.toggle("done", ok);
+    b.classList.toggle("bad", bad && !ok);
+    b.classList.toggle("optional", vis && !q.required);
+    const status = !vis ? "dilewati otomatis" : ok ? "sudah dijawab" : bad ? "wajib dijawab" : q.required ? "belum dijawab" : "opsional, belum dijawab";
+    b.title = "Pertanyaan " + q.n + ": " + status;
+    b.setAttribute("aria-label", b.title);
+    b.disabled = !vis;
+  });
+  const pct = total ? Math.round(done / total * 100) : 0;
+  document.getElementById("navFill").style.width = pct + "%";
+  document.getElementById("navText").textContent = done + " dari " + total + " terisi (" + pct + "%)";
+}
+
+// Tandai nomor pertanyaan yang sedang dibaca
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      Object.values(NAV).forEach(b => b.classList.remove("current"));
+      const b = NAV[en.target.id.replace("card-", "")];
+      if (b) {
+        b.classList.add("current");
+        // di layar kecil, geser deretan nomor agar nomor aktif terlihat
+        if (navDots.scrollWidth > navDots.clientWidth) {
+          navDots.scrollTo({ left: b.offsetLeft - navDots.clientWidth / 2 + b.offsetWidth / 2, behavior: "smooth" });
+        }
+      }
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  ALL_Q.forEach(q => io.observe(document.getElementById("card-" + q.id)));
+}
+
+/* ---------- Helpers ---------- */
+const form = document.getElementById("surveyForm");
+const checked = name => Array.from(form.querySelectorAll(`input[name="${name}"]:checked`)).map(i => i.value);
+const isAIUser = () => { const v = checked("q8"); return !(v.length === 1 && v[0] === NEVER_AI); };
+const isWorker = () => checked("q15")[0] !== NOT_WORKING;
+
+function isVisible(q) {
+  if (q.aiUser && !isAIUser()) return false;
+  if (q.worker && !isWorker()) return false;
+  return true;
+}
+
+function updateVisibility() {
+  ALL_Q.forEach(q => {
+    const card = document.getElementById("card-" + q.id);
+    card.classList.toggle("hidden", !isVisible(q));
+  });
+  // sembunyikan judul bagian jika semua pertanyaannya tersembunyi
+  SECTIONS.forEach(sec => {
+    const anyVisible = sec.questions.some(isVisible);
+    document.getElementById("sec-" + sec.code).classList.toggle("hidden", !anyVisible);
+  });
+  // tampilkan kolom "sebutkan" untuk opsi Lainnya
+  ALL_Q.filter(q => q.other).forEach(q => {
+    const t = form.querySelector(`input[name="${q.id}_lain"]`);
+    t.classList.toggle("hidden", !checked(q.id).includes(q.other));
+  });
+  // batas maksimal pilihan
+  ALL_Q.filter(q => q.max).forEach(q => {
+    const n = checked(q.id).length;
+    form.querySelectorAll(`input[name="${q.id}"]`).forEach(i => {
+      const block = !i.checked && n >= q.max;
+      i.disabled = block;
+      i.closest(".opt").classList.toggle("disabled", block);
+    });
+  });
+  updateProgress();
+}
+
+function answered(q) {
+  if (q.type === "textarea") return form.querySelector(`textarea[name="${q.id}"]`).value.trim() !== "";
+  return checked(q.id).length > 0;
+}
+
+function updateProgress() {
+  const vis = ALL_Q.filter(isVisible);
+  const done = vis.filter(answered).length;
+  const pct = vis.length ? Math.round(done / vis.length * 100) : 0;
+  document.getElementById("progressFill").style.width = pct + "%";
+  document.getElementById("progressText").textContent = pct + "% terisi (" + done + " dari " + vis.length + " pertanyaan)";
+  updateNav(done, vis.length);
+}
+
+/* ---------- Interaksi ---------- */
+form.addEventListener("change", e => {
+  const t = e.target;
+  // opsi eksklusif: "Belum pernah menggunakan AI"
+  if (t.name === "q8") {
+    const boxes = form.querySelectorAll('input[name="q8"]');
+    if (t.value === NEVER_AI && t.checked) boxes.forEach(b => { if (b !== t) b.checked = false; });
+    else if (t.checked) boxes.forEach(b => { if (b.value === NEVER_AI) b.checked = false; });
+  }
+  const card = t.closest(".q");
+  if (card) card.classList.remove("invalid");
+  updateVisibility();
+});
+form.addEventListener("input", e => { if (e.target.tagName === "TEXTAREA") updateProgress(); });
+
+/* ---------- Validasi ---------- */
+function validate() {
+  let firstBad = null;
+  const consentCard = document.getElementById("q-consent");
+  const consentOk = form.querySelector('input[name="consent"]').checked;
+  consentCard.classList.toggle("invalid", !consentOk);
+  if (!consentOk) firstBad = consentCard;
+
+  ALL_Q.forEach(q => {
+    const card = document.getElementById("card-" + q.id);
+    let ok = true;
+    if (isVisible(q)) {
+      const n = q.type === "textarea" ? (answered(q) ? 1 : 0) : checked(q.id).length;
+      if (q.required && n === 0) ok = false;
+      if (q.max && n > q.max) ok = false;
+    }
+    card.classList.toggle("invalid", !ok);
+    if (!ok && !firstBad) firstBad = card;
+  });
+  updateProgress(); // perbarui bulatan merah untuk pertanyaan wajib yang terlewat
+  if (firstBad) firstBad.scrollIntoView({ behavior: "smooth", block: "center" });
+  return !firstBad;
+}
+
+/* ---------- Kumpulkan data ---------- */
+function collect() {
+  const data = new URLSearchParams();
+  data.append("website", form.querySelector('input[name="website"]').value); // honeypot
+  data.append("sumber", new URLSearchParams(location.search).get("src") || "langsung");
+  ALL_Q.forEach(q => {
+    let value = "";
+    if (isVisible(q)) {
+      if (q.type === "textarea") {
+        value = form.querySelector(`textarea[name="${q.id}"]`).value.trim();
+      } else {
+        value = checked(q.id).map(v => {
+          if (q.other && v === q.other) {
+            const extra = form.querySelector(`input[name="${q.id}_lain"]`).value.trim();
+            return extra ? v + ": " + extra : v;
+          }
+          return v;
+        }).join("; ");
+      }
+    } else {
+      value = "(dilewati)";
+    }
+    data.append(q.id, value);
+  });
+  return data;
+}
+
+/* ---------- Kirim ---------- */
+const btn = document.getElementById("submitBtn");
+const msg = document.getElementById("formMsg");
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  msg.textContent = ""; msg.className = "form-msg";
+  if (!validate()) {
+    msg.textContent = "Masih ada pertanyaan wajib yang belum dijawab (ditandai merah).";
+    msg.classList.add("error");
+    return;
+  }
+  if (!SCRIPT_URL || SCRIPT_URL.startsWith("PASTE_")) {
+    msg.textContent = "Form belum terhubung ke spreadsheet. Isi SCRIPT_URL di file index.html.";
+    msg.classList.add("error");
+    return;
+  }
+  btn.disabled = true;
+  btn.textContent = "Mengirim…";
+  try {
+    const res = await fetch(SCRIPT_URL, { method: "POST", body: collect() });
+    const json = await res.json().catch(() => ({ ok: res.ok }));
+    if (!json.ok) throw new Error(json.error || "Gagal menyimpan");
+    try { localStorage.setItem("survei_ai_papua_terkirim", new Date().toISOString()); } catch (_) {}
+    document.getElementById("formArea").classList.add("hidden");
+    document.getElementById("thanks").classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } catch (err) {
+    console.error(err);
+    msg.textContent = "Maaf, jawaban belum terkirim. Periksa koneksi internet Anda lalu coba lagi.";
+    msg.classList.add("error");
+    btn.disabled = false;
+    btn.textContent = "Kirim Jawaban";
+  }
+});
+
+/* ---------- Bagikan ---------- */
+document.getElementById("shareBtn").addEventListener("click", async () => {
+  const url = location.origin + location.pathname;
+  const text = "Ayo isi survei singkat tentang penggunaan AI di Jayapura/Papua (7–10 menit, tanpa nama):";
+  if (navigator.share) {
+    try { await navigator.share({ title: document.title, text, url }); } catch (_) {}
+  } else {
+    window.open("https://wa.me/?text=" + encodeURIComponent(text + " " + url), "_blank");
+  }
+});
+
+/* ---------- Peringatan jika sudah pernah mengisi ---------- */
+try {
+  if (localStorage.getItem("survei_ai_papua_terkirim")) {
+    msg.textContent = "Perangkat ini sudah pernah mengirim jawaban. Jika Anda orang yang berbeda, silakan lanjut mengisi.";
+  }
+} catch (_) {}
+
+updateVisibility();
+</script>
+</body>
+</html>
