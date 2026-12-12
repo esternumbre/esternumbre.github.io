@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!--
+  Poster brand kit personal Ester Numbre: mockup website (laptop + HP) dan kartu nama depan-belakang.
+  ?f=feed  → Instagram Feed 1080×1350 (4:5)
+  ?f=story → Instagram Story 1080×1920 (9:16)
+  Render:
+    chrome --headless=new --hide-scrollbars --virtual-time-budget=6000 --window-size=1080,1350
+           --screenshot=feed-1080x1350.png "file:///.../brand-kit.html?f=feed"
+    chrome ... --window-size=1080,1920 --screenshot=story-1080x1920.png "file:///.../brand-kit.html?f=story"
+  Aset: perangkat.png (dari ../Project/mockup.html?p=pribadi&bg=0, latar transparan, dipotong ke batas perangkat)
+  dan ../kartu-nama/depan.png, belakang.png. Render ulang aset itu dulu bila website atau kartu nama berubah.
+-->
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<title>Poster Brand Kit Personal Ester Numbre</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root { --dark: #16120e; --cream: #ede9e2; --muted: #a89b8c; --accent: #c0622a; --accent-lit: #e8845a; }
+  html, body { width: 1080px; overflow: hidden; }
+  body.feed { height: 1350px; }
+  body.story { height: 1920px; }
+  body {
+    position: relative; color: var(--cream); font-family: 'DM Sans', sans-serif;
+    background:
+      radial-gradient(ellipse 70% 40% at 100% 0%, rgba(192,98,42,0.30), transparent 70%),
+      radial-gradient(ellipse 60% 35% at 0% 100%, rgba(192,98,42,0.18), transparent 70%),
+      radial-gradient(ellipse 50% 30% at 50% 50%, rgba(192,98,42,0.14), transparent 70%),
+      linear-gradient(rgba(237,233,226,0.05) 1px, transparent 1px) 0 0 / 60px 60px,
+      linear-gradient(90deg, rgba(237,233,226,0.05) 1px, transparent 1px) 0 0 / 60px 60px,
+      var(--dark);
+  }
+  .frame { position: absolute; inset: 28px; border: 1.5px solid rgba(192,98,42,0.35); pointer-events: none; }
+
+  .head { position: absolute; left: 0; right: 0; text-align: center; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 12px; padding: 11px 22px;
+    background: rgba(192,98,42,0.12); border: 2px solid rgba(232,132,90,0.45);
+    color: var(--accent-lit); font-size: 22px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .chip::before { content: ""; width: 11px; height: 11px; background: var(--accent-lit); }
+  .title { font-family: 'DM Serif Display', serif; font-weight: 400; letter-spacing: -0.02em; line-height: 1; margin-top: 26px; }
+  .title span { color: var(--accent); }
+  .tag { margin-top: 18px; font-size: 22px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+
+  .devices { position: absolute; filter: drop-shadow(0 40px 50px rgba(0,0,0,0.5)); }
+  .card { position: absolute; box-shadow: 0 30px 60px rgba(0,0,0,0.55), 0 0 0 1px rgba(237,233,226,0.08); }
+
+  .foot { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .logo { display: flex; align-items: center; gap: 18px; }
+  .logo img { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; object-position: center 20%; background: #221b14; border: 3px solid var(--accent); }
+  .logo span { font-family: 'DM Serif Display', serif; font-size: 52px; letter-spacing: -0.02em; line-height: 1; }
+  .logo span b { font-weight: 400; color: var(--accent); }
+  .url { display: flex; align-items: center; gap: 12px; font-size: 28px; font-weight: 600; }
+  .url i { color: var(--accent); }
+
+  /* ── Feed 1080×1350 ── */
+  body.feed .head  { top: 78px; }
+  body.feed .title { font-size: 92px; }
+  body.feed .devices { left: 96px; top: 330px; width: 860px; }
+  body.feed .card.front { left: 70px;  top: 905px; width: 430px; transform: rotate(-4deg); }
+  body.feed .card.back  { left: 560px; top: 935px; width: 430px; transform: rotate(3deg); }
+  body.feed .foot { bottom: 64px; flex-direction: row; justify-content: center; gap: 40px; }
+  body.feed .logo img { width: 64px; height: 64px; }
+  body.feed .logo span { font-size: 44px; }
+  body.feed .url { font-size: 26px; }
+
+  /* ── Story 1080×1920 (area aman: hindari 250px atas dan bawah) ── */
+  body.story .head  { top: 220px; }
+  body.story .title { font-size: 112px; }
+  body.story .tag { font-size: 24px; }
+  body.story .devices { left: 40px; top: 545px; width: 1000px; }
+  body.story .card.front { left: 56px;  top: 1275px; width: 500px; transform: rotate(-4deg); }
+  body.story .card.back  { left: 524px; top: 1320px; width: 500px; transform: rotate(3deg); }
+  body.story .foot { top: 1640px; flex-direction: row; justify-content: center; gap: 40px; }
+  body.story .logo img { width: 64px; height: 64px; }
+  body.story .logo span { font-size: 44px; }
+</style>
+</head>
+<body class="feed">
+<div class="frame"></div>
+
+<div class="head">
+  <div class="chip">Brand Kit Personal</div>
+  <h1 class="title">Ester Numbre<span>.</span></h1>
+  <div class="tag">Computer Literacy Trainer · Web Developer</div>
+</div>
+
+<img class="devices" src="perangkat.png" alt="" />
+<img class="card front" src="../kartu-nama/depan.png" alt="" />
+<img class="card back" src="../kartu-nama/belakang.png" alt="" />
+
+<div class="foot">
+  <div class="logo"><img src="../ester-numbre-vector.png" alt="" /><span>Ester<b>.</b></span></div>
+  <div class="url"><i class="fa-solid fa-globe"></i> esternumbre.github.io</div>
+</div>
+
+<script>
+  if (new URLSearchParams(location.search).get('f') === 'story') document.body.className = 'story';
+</script>
+</body>
+</html>

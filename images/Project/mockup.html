@@ -5,6 +5,7 @@
   Render (perlu --allow-file-access-from-files agar template bisa dibaca canvas):
     chrome --headless=new --allow-file-access-from-files --hide-scrollbars --virtual-time-budget=15000
            --window-size=1080,1350 --screenshot=mockup-<p>.png "file:///.../mockup.html?p=<p>"
+  Tambah &bg=0 dan --default-background-color=00000000 untuk latar transparan.
   Proyek: aisurvey, afronoken, pribadi, nokensoft (nokensoft memakai screenshot nokensoft-desktop.png dan nokensoft-mobile.png).
 -->
 <html lang="id">
@@ -48,6 +49,8 @@
     nokensoft: { deskImg: 'nokensoft-desktop.png', mobImg: 'nokensoft-mobile.png' }
   };
   var p = PROJECTS[new URLSearchParams(location.search).get('p')] || PROJECTS.pribadi;
+  // ?bg=0: latar transparan (render dengan --default-background-color=00000000), dipakai poster brand kit
+  if (new URLSearchParams(location.search).get('bg') === '0') document.body.style.background = 'transparent';
 
   // Sudut layar di template (TL, TR, BR, BL), diukur dari piksel mockup-template.png
   var LAPTOP = [[329, 410], [1041, 451], [975, 915], [260, 843]];
