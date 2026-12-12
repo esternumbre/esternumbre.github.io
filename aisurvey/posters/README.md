@@ -11,3 +11,4 @@
 - QR code mengarah ke formulir survei dengan kode sumber berbeda, supaya jumlah responden dari tiap poster terlihat di kolom **Sumber Tautan** dan di filter beranda:
   - Story: `https://esternumbre.github.io/aisurvey/isi.html?src=ig-story` (`qr-ig-story.svg`)
   - Feed: `https://esternumbre.github.io/aisurvey/isi.html?src=ig-feed` (`qr-ig-feed.svg`)
+- `caption.txt` berisi caption Instagram Feed, teks untuk Story, dan link bio dengan kode sumbernya.
