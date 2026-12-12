@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<!--
+  Kartu nama Ester Numbre, bolak-balik, 90×55 mm. Desain dalam piksel 1063×650 (300 dpi).
+  ?sisi=depan atau ?sisi=belakang menampilkan satu sisi untuk PNG:
+    chrome --headless=new --hide-scrollbars --virtual-time-budget=6000 --window-size=1063,650
+           --screenshot=depan.png "file:///.../kartu-nama.html?sisi=depan"
+  PDF cetak (dua halaman 90×55 mm, dari depan.png dan belakang.png, jadi render PNG dulu):
+    chrome --headless=new --no-pdf-header-footer --virtual-time-budget=6000
+           --print-to-pdf=kartu-nama.pdf "file:///.../kartu-nama.html?cetak=1"
+  QR di belakang mengarah ke https://esternumbre.github.io (dibuat dengan qrcode-generator dari CDN).
+-->
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<title>Kartu Nama Ester Numbre</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root { --dark: #16120e; --card: #221b14; --cream: #ede9e2; --muted: #a89b8c; --accent: #c0622a; }
+  body { background: #555; font-family: 'DM Sans', sans-serif; }
+  .card { position: relative; width: 1063px; height: 650px; overflow: hidden; }
+  body.one { background: none; }
+  body.one .card { display: none; }
+  body.one .card.show { display: block; }
+  body.one .back.show { display: flex; }
+
+  /* ── Depan ── */
+  .front {
+    background:
+      radial-gradient(ellipse at 85% 30%, rgba(192,98,42,0.25) 0%, rgba(22,18,14,0) 55%),
+      linear-gradient(rgba(237,233,226,0.05) 1px, transparent 1px) 0 0 / 36px 36px,
+      linear-gradient(90deg, rgba(237,233,226,0.05) 1px, transparent 1px) 0 0 / 36px 36px,
+      var(--dark);
+    color: var(--cream);
+  }
+  .front::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 14px; background: var(--accent); }
+  .front .main { position: absolute; left: 86px; top: 50%; transform: translateY(-50%); right: 360px; }
+  .label { font-size: 19px; font-weight: 600; letter-spacing: 0.12em; white-space: nowrap; text-transform: uppercase; color: var(--accent); }
+  .name { font-family: 'DM Serif Display', serif; font-size: 84px; line-height: 1.02; letter-spacing: -0.02em; margin-top: 18px; }
+  .name i { font-style: italic; }
+  .divider { width: 72px; height: 4px; background: var(--accent); margin: 26px 0 30px; }
+  .contacts { list-style: none; display: flex; flex-direction: column; gap: 13px; font-size: 25px; color: var(--cream); }
+  .contacts li { display: flex; align-items: center; gap: 18px; }
+  .contacts i { width: 28px; text-align: center; color: var(--accent); font-size: 23px; }
+  .front .photo {
+    position: absolute; right: 86px; top: 50%; margin-top: -135px; width: 270px; height: 270px; border-radius: 50%;
+    object-fit: cover; object-position: center 20%; background: var(--card); border: 5px solid var(--accent);
+  }
+
+  /* ── Belakang ── */
+  .back {
+    background:
+      linear-gradient(rgba(22,18,14,0.06) 1px, transparent 1px) 0 0 / 36px 36px,
+      linear-gradient(90deg, rgba(22,18,14,0.06) 1px, transparent 1px) 0 0 / 36px 36px,
+      var(--cream);
+    color: var(--dark);
+    display: flex; align-items: center; justify-content: center; gap: 74px;
+  }
+  .back::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: var(--accent); }
+  .qr { width: 330px; height: 330px; background: #fff; padding: 22px; border: 3px solid var(--dark); }
+  .qr svg { display: block; width: 100%; height: 100%; }
+  .back .text { display: flex; flex-direction: column; gap: 22px; }
+  .logo { display: flex; align-items: center; gap: 20px; }
+  .logo img { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; object-position: center 20%; background: var(--card); border: 4px solid var(--accent); }
+  .logo span { font-family: 'DM Serif Display', serif; font-size: 76px; letter-spacing: -0.02em; line-height: 1; }
+  .logo span b { font-weight: 400; color: var(--accent); }
+  .scan { font-size: 24px; color: #5c5046; max-width: 380px; line-height: 1.4; }
+  .url { display: flex; align-items: center; gap: 14px; font-size: 30px; font-weight: 600; }
+  .url i { color: var(--accent); }
+
+  @page { size: 90mm 55mm; margin: 0; }
+  .print { display: none; }
+  .print img { display: block; width: 90mm; height: 55mm; break-after: page; }
+  .print img:last-child { break-after: auto; }
+  body.cetak { background: none; }
+  body.cetak .card { display: none; }
+  body.cetak .print { display: block; }
+</style>
+</head>
+<body>
+
+<section class="card front" id="depan">
+  <div class="main">
+    <div class="label">Computer Literacy Trainer, Web Developer</div>
+    <h1 class="name">Ester <i>Numbre</i></h1>
+    <div class="divider"></div>
+    <ul class="contacts">
+      <li><i class="fa-brands fa-whatsapp"></i> +62 812-4779-7865</li>
+      <li><i class="fa-solid fa-envelope"></i> zeravina00@gmail.com</li>
+      <li><i class="fa-brands fa-github"></i> github.com/esternumbre</li>
+      <li><i class="fa-brands fa-linkedin-in"></i> in/esternumbre</li>
+      <li><i class="fa-brands fa-instagram"></i> @esther_devina</li>
+      <li><i class="fa-solid fa-location-dot"></i> Jayapura, Papua</li>
+    </ul>
+  </div>
+  <img class="photo" src="../ester-numbre-vector.png" alt="" />
+</section>
+
+<section class="card back" id="belakang">
+  <div class="qr" id="qr"></div>
+  <div class="text">
+    <div class="logo"><img src="../ester-numbre-vector.png" alt="" /><span>Ester<b>.</b></span></div>
+    <p class="scan">Pindai kode QR untuk melihat portofolio dan proyek saya.</p>
+    <div class="url"><i class="fa-solid fa-globe"></i> esternumbre.github.io</div>
+  </div>
+</section>
+
+<div class="print"><img src="depan.png" alt="" /><img src="belakang.png" alt="" /></div>
+
+<script>
+  var qr = qrcode(0, 'M');
+  qr.addData('https://esternumbre.github.io');
+  qr.make();
+  var n = qr.getModuleCount(), d = '';
+  for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (qr.isDark(r, c)) d += 'M' + c + ' ' + r + 'h1v1h-1z';
+  document.getElementById('qr').innerHTML =
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + n + ' ' + n + '" shape-rendering="crispEdges"><path fill="#16120e" d="' + d + '"/></svg>';
+
+  if (new URLSearchParams(location.search).get('cetak')) document.body.classList.add('cetak');
+  var sisi = new URLSearchParams(location.search).get('sisi');
+  if (sisi) { document.body.classList.add('one'); document.getElementById(sisi).classList.add('show'); }
+</script>
+</body>
+</html>

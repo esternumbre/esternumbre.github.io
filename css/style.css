@@ -319,6 +319,10 @@ footer strong { color: var(--dark-muted); }
 .fade-in.visible { opacity: 1; transform: none; }
 
 /* ═══ RESPONSIVE ═══ */
+/* Kartu kontak terakhir yang sendirian di baris bawah diletakkan di tengah (grid 3 kolom) */
+@media (min-width: 769px) {
+  .contact-grid > :last-child:nth-child(3n+1) { grid-column: 2; }
+}
 @media (max-width: 768px) {
   .nav-links {
     display: none; position: fixed; top: var(--nav-h); left: 0; right: 0;

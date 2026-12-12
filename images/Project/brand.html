@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
-  Gambar kartu proyek bermerek (1080×1350, rasio 4:5): gambar proyek ditambah logo "Ester." di kiri bawah
-  dan alamat web di kanan bawah. ?img= nama file gambar sumber di folder ini.
+  Gambar kartu proyek bermerek (1080×1350, rasio 4:5): gambar proyek ditambah logo "Ester."
+  rata tengah di bawah, dengan alamat web di bawahnya. ?img= nama file gambar sumber di folder ini.
   Render:
     chrome --headless=new --hide-scrollbars --virtual-time-budget=6000 --window-size=1080,1350
            --screenshot=card-<p>.png "file:///.../brand.html?img=<sumber>"
@@ -18,12 +18,12 @@
   html, body { width: 1080px; height: 1350px; overflow: hidden; background: #16120e; }
   #bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .shade {
-    position: absolute; left: 0; right: 0; bottom: 0; height: 300px;
+    position: absolute; left: 0; right: 0; bottom: 0; height: 420px;
     background: linear-gradient(to top, rgba(22,18,14,0.92) 0%, rgba(22,18,14,0.6) 45%, rgba(22,18,14,0) 100%);
   }
   .bar {
-    position: absolute; left: 56px; right: 56px; bottom: 52px;
-    display: flex; align-items: center; justify-content: space-between;
+    position: absolute; left: 0; right: 0; bottom: 56px;
+    display: flex; flex-direction: column; align-items: center; gap: 22px;
   }
   .logo { display: flex; align-items: center; gap: 22px; }
   .avatar {
