@@ -5,7 +5,7 @@ Form survei statis untuk GitHub Pages. Setiap jawaban disimpan ke Google Spreads
 - **Beranda (hasil sementara + tombol Isi Survei):** https://esternumbre.github.io/aisurvey/ (data contoh: [`?demo=1`](https://esternumbre.github.io/aisurvey/?demo=1))
 - **Form survei:** https://esternumbre.github.io/aisurvey/isi.html. Setelah jawaban terkirim, responden otomatis diarahkan kembali ke beranda.
 - **Penanggung jawab (PIC) survei:** [Ester Numbre](https://esternumbre.github.io/) ([+62 812-4779-7865](https://wa.me/6281247797865))
-- Powered by [Nokensoft.com](https://nokensoft.com)
+- Powered by [SBOS Lab](https://projectbos.web.id/)
 - **Target responden:** 100 peserta
 
 **File:**

@@ -221,6 +221,22 @@ nav {
   font-size: 0.78rem; font-weight: 600; color: var(--accent-lit); transition: opacity 0.25s ease;
 }
 .project-link:hover { opacity: 0.65; }
+/* Panel ikon untuk kartu tanpa screenshot (peran/pengalaman) */
+.project-visual {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.9rem;
+  background:
+    linear-gradient(rgba(192,98,42,0.08) 1px, transparent 1px) 0 0 / 30px 30px,
+    linear-gradient(90deg, rgba(192,98,42,0.08) 1px, transparent 1px) 0 0 / 30px 30px,
+    radial-gradient(ellipse at 50% 40%, rgba(192,98,42,0.22), transparent 70%),
+    #1d1711;
+  border-bottom: 1px solid var(--dark-border);
+}
+.project-visual i {
+  width: 76px; height: 76px; display: grid; place-items: center;
+  font-size: 2rem; color: var(--accent-lit);
+  background: var(--accent-dim); border: 1px solid rgba(192,98,42,0.35);
+}
+.project-visual span { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; color: var(--dark-muted); }
 
 /* ═══ KONTAK ═══ */
 .contact-card {
@@ -293,6 +309,8 @@ footer strong { color: var(--dark-muted); }
 .float-btn:hover .float-label { max-width: 150px; opacity: 1; }
 .float-btn.ghost { background: var(--dark-card); border: 1px solid var(--dark-border); }
 .float-btn.ghost:hover { background: var(--dark); border-color: var(--accent); }
+.float-btn.wa { background: #25d366; }
+.float-btn.wa:hover { background: #1ebe5a; box-shadow: 0 6px 24px rgba(37,211,102,0.4); }
 #backToTop { opacity: 0; pointer-events: none; transform: translateY(10px); }
 #backToTop.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
 

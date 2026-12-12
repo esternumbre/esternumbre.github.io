@@ -64,4 +64,18 @@ Source code website ini bersifat **open source**. Anda bebas menggunakan, memodi
 
 ---
 
+## Git Commands
+
+```
+git add .
+git commit -m "message, message 2, ..."
+git push origin main
+```
+
+## Developers/Contributors
+
+- Ester Numbre
+- Janzen Faidiban 
+- Samuel Bosawer
+
 &copy; 2026 Ester Numbre — Jayapura, Papua

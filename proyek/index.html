@@ -25,8 +25,12 @@
   <meta property="og:url" content="https://esternumbre.github.io/proyek/" />
   <meta property="og:title" content="Proyek — Ester Numbre" />
   <meta property="og:description" content="Proyek Ester Numbre: Survei Penerapan AI di Papua, Afro Noken, situs satu halaman, dan website pribadi." />
-  <meta property="og:image" content="https://esternumbre.github.io/images/ester-numbre-vector.png" />
-  <meta property="og:image:alt" content="Ester Numbre — Web Developer & Designer dari Jayapura, Papua" />
+  <meta property="og:image" content="https://esternumbre.github.io/images/og/proyek.png" />
+  <meta property="og:image:secure_url" content="https://esternumbre.github.io/images/og/proyek.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Proyek — Ester Numbre, Web Developer & Designer dari Jayapura, Papua" />
   <meta property="og:site_name" content="Ester Numbre Portfolio" />
   <meta property="og:locale" content="id_ID" />
 
@@ -35,8 +39,20 @@
   <meta name="twitter:url" content="https://esternumbre.github.io/proyek/" />
   <meta name="twitter:title" content="Proyek — Ester Numbre" />
   <meta name="twitter:description" content="Proyek Ester Numbre: Survei Penerapan AI di Papua, Afro Noken, situs satu halaman, dan website pribadi." />
-  <meta name="twitter:image" content="https://esternumbre.github.io/images/ester-numbre-vector.png" />
-  <meta name="twitter:image:alt" content="Ester Numbre — Web Developer & Designer dari Jayapura, Papua" />
+  <meta name="twitter:image" content="https://esternumbre.github.io/images/og/proyek.png" />
+  <meta name="twitter:image:alt" content="Proyek — Ester Numbre, Web Developer & Designer dari Jayapura, Papua" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://esternumbre.github.io/" },
+      { "@type": "ListItem", "position": 2, "name": "Proyek", "item": "https://esternumbre.github.io/proyek/" }
+    ]
+  }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -186,6 +202,42 @@
           </div>
         </div>
       </article>
+
+      <article class="fade-in flex flex-col border border-[--dark-border] overflow-hidden shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl" style="background:var(--dark-card);">
+        <div class="project-visual flex-1 min-h-[220px]" aria-hidden="true">
+          <i class="fa-solid fa-chalkboard-user"></i>
+          <span>sagufoundation.org</span>
+        </div>
+        <div class="p-5">
+          <h2 class="text-lg text-white mb-1" style="font-family:var(--fd);">Trainer Literasi Komputer di SAGU Foundation</h2>
+          <p class="text-[0.84rem] text-[--dark-muted] mb-3 leading-relaxed">Melatih peserta dalam keterampilan dasar komputer dan penggunaan teknologi digital sehari-hari bersama SAGU Foundation.</p>
+          <div class="flex flex-wrap gap-1.5 mb-3">
+            <span class="tech-badge">Pelatihan</span>
+            <span class="tech-badge">Literasi Komputer</span>
+          </div>
+          <div class="flex gap-3 pt-3 border-t border-[--dark-border]">
+            <a href="https://sagufoundation.org" target="_blank" rel="noopener noreferrer" class="project-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> Kunjungi Situs</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="fade-in flex flex-col border border-[--dark-border] overflow-hidden shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl" style="background:var(--dark-card);">
+        <div class="project-visual flex-1 min-h-[220px]" aria-hidden="true">
+          <i class="fa-solid fa-code"></i>
+          <span>nokensoft.com</span>
+        </div>
+        <div class="p-5">
+          <h2 class="text-lg text-white mb-1" style="font-family:var(--fd);">Freelancer &amp; Web Developer di Nokensoft</h2>
+          <p class="text-[0.84rem] text-[--dark-muted] mb-3 leading-relaxed">Mengerjakan proyek pengembangan website sebagai freelancer dan web developer bersama Nokensoft.</p>
+          <div class="flex flex-wrap gap-1.5 mb-3">
+            <span class="tech-badge">Web Development</span>
+            <span class="tech-badge">Freelance</span>
+          </div>
+          <div class="flex gap-3 pt-3 border-t border-[--dark-border]">
+            <a href="https://nokensoft.com" target="_blank" rel="noopener noreferrer" class="project-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> Kunjungi Situs</a>
+          </div>
+        </div>
+      </article>
     </div>
     <div class="mt-12 text-center"><a href="../kontak/" class="next-link on-dark">Hubungi saya <i class="fa-solid fa-arrow-right"></i></a></div>
   </section>
@@ -214,6 +266,10 @@
 
 <!-- ═══ FLOATING BUTTONS ═══ -->
 <div class="floating-btns">
+  <a href="https://wa.me/6281247797865" target="_blank" rel="noopener noreferrer" class="float-btn wa" aria-label="Chat WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+    <span class="float-label">WhatsApp</span>
+  </a>
   <a href="https://github.com/esternumbre" target="_blank" rel="noopener noreferrer" class="float-btn ghost" aria-label="GitHub">
     <i class="fa-brands fa-github"></i>
     <span class="float-label">GitHub</span>
