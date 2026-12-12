@@ -13,7 +13,6 @@
   <meta name="author" content="Ester Numbre" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="language" content="Indonesian" />
-  <meta name="revisit-after" content="7 days" />
   <meta name="theme-color" content="#16120e" />
   <link rel="canonical" href="https://esternumbre.github.io/" />
 
@@ -26,10 +25,8 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://esternumbre.github.io/" />
   <meta property="og:title" content="Ester Numbre | Web Developer, Vibe Coding Trainer & Designer" />
-  <meta property="og:description" content="Portfolio Ester Numbre — Web Developer, Vibe Coding Trainer, dan Computer Literacy Trainer dari Jayapura, Papua. Membangun solusi digital responsif menggabungkan kode, kreativitas, dan identitas lokal." />
+  <meta property="og:description" content="Portfolio Ester Numbre — Web Developer, Vibe Coding Trainer, dan Computer Literacy Trainer dari Jayapura, Papua. Spesialis HTML, CSS, JavaScript, desain identitas visual, dan pelatihan pemrograman untuk produk lokal dan komunitas digital Papua." />
   <meta property="og:image" content="https://esternumbre.github.io/images/ester-numbre-vector.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Ester Numbre — Web Developer & Designer dari Jayapura, Papua" />
   <meta property="og:site_name" content="Ester Numbre Portfolio" />
   <meta property="og:locale" content="id_ID" />
@@ -38,7 +35,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://esternumbre.github.io/" />
   <meta name="twitter:title" content="Ester Numbre | Web Developer, Vibe Coding Trainer & Designer" />
-  <meta name="twitter:description" content="Portfolio Ester Numbre — Web Developer, Vibe Coding Trainer, dan Computer Literacy Trainer dari Jayapura, Papua." />
+  <meta name="twitter:description" content="Portfolio Ester Numbre — Web Developer, Vibe Coding Trainer, dan Computer Literacy Trainer dari Jayapura, Papua. Spesialis HTML, CSS, JavaScript, desain identitas visual, dan pelatihan pemrograman untuk produk lokal dan komunitas digital Papua." />
   <meta name="twitter:image" content="https://esternumbre.github.io/images/ester-numbre-vector.png" />
   <meta name="twitter:image:alt" content="Ester Numbre — Web Developer & Designer dari Jayapura, Papua" />
 
@@ -110,308 +107,18 @@
     }
   </script>
 
-  <style>
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-    img { display: block; max-width: 100%; }
-    a { text-decoration: none; }
-    ul { list-style: none; }
-
-    .survey-cta { display:flex; align-items:center; gap:1.75rem; padding:1.75rem 2rem; background:var(--dark-card); border:1px solid var(--dark-border); border-left:4px solid var(--accent); box-shadow:0 10px 30px rgba(0,0,0,.25); }
-    .survey-cta-icon { flex-shrink:0; width:64px; height:64px; display:grid; place-items:center; background:var(--accent-dim); color:var(--accent-lit); font-size:1.8rem; }
-    .survey-cta-text { flex:1; min-width:0; }
-    .survey-cta-text h2 { font-family:var(--fd); font-size:clamp(1.3rem,2.4vw,1.75rem); color:var(--white); line-height:1.2; margin:0 0 .4rem; }
-    .survey-cta-text p { color:var(--dark-muted); font-size:.92rem; line-height:1.6; margin:0; }
-    .survey-cta-actions { display:flex; gap:.75rem; flex-wrap:wrap; flex-shrink:0; }
-    @media (max-width: 860px) {
-      .survey-cta { flex-direction:column; text-align:center; padding:1.75rem 1.25rem; border-left:1px solid var(--dark-border); border-top:4px solid var(--accent); }
-      .survey-cta-actions { justify-content:center; }
-      .survey-cta { gap:1rem; padding:1.4rem 1.1rem; }
-      .survey-cta-icon { display:none; }
-    }
-    :root {
-      --dark:        #16120e;
-      --dark-card:   #261e15;
-      --dark-border: #372e22;
-      --dark-muted:  #9a8878;
-      --paper:  #f7f4ef;
-      --cream:  #ede9e2;
-      --ink:    #1a1a1a;
-      --muted:  #6b6560;
-      --border: #d9d3ca;
-      --white:  #ffffff;
-      --accent:      #c0622a;
-      --accent-lit:  #e8845a;
-      --accent-dim:  rgba(192, 98, 42, 0.14);
-      --fd: 'DM Serif Display', serif;
-      --fb: 'DM Sans', sans-serif;
-    }
-
-    html { scroll-behavior: smooth; }
-    body { font-family: var(--fb); background: var(--paper); color: var(--ink); line-height: 1.7; font-size: 16px; }
-
-    /* ═══ LOADER ═══ */
-    #loader {
-      position: fixed; inset: 0; z-index: 9999;
-      background: var(--dark);
-      display: flex; align-items: center; justify-content: center;
-      transition: opacity 0.4s ease, visibility 0.4s ease;
-    }
-    #loader.hidden { opacity: 0; visibility: hidden; }
-    .loader-wrap {
-      position: relative; width: 80px; height: 80px;
-    }
-    .spinner {
-      width: 80px; height: 80px;
-      border: 4px solid rgba(192,98,42,0.2);
-      border-top-color: var(--accent);
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-      position: absolute; inset: 0;
-    }
-    .loader-avatar {
-      position: absolute; inset: 8px;
-      border-radius: 50%; object-fit: cover;
-      width: calc(100% - 16px); height: calc(100% - 16px);
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    /* ═══ NAV ═══ */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      background: rgba(22, 18, 14, 0.97);
-      backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--dark-border);
-      height: 64px;
-    }
-    .nav-inner {
-      max-width: 1200px; margin: 0 auto; height: 100%;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 5%;
-    }
-    .nav-logo { display: flex; align-items: center; gap: 0.65rem; font-family: var(--fd); font-size: 1.4rem; color: var(--white); letter-spacing: -0.02em; }
-    .nav-logo-text span { color: var(--accent); }
-    .nav-avatar {
-      width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
-      object-fit: cover; object-position: center 20%;
-      background: var(--dark-card); border: 1.5px solid var(--accent);
-    }
-    .nav-links { display: flex; gap: 2rem; }
-    .nav-links a {
-      color: var(--dark-muted); font-size: 0.875rem; font-weight: 500;
-      letter-spacing: 0.03em; transition: color 0.25s ease;
-    }
-    .nav-links a:hover, .nav-links a.active { color: var(--accent-lit); }
-    .nav-social { display: flex; gap: 0.75rem; align-items: center; }
-    .nav-social a {
-      display: flex; align-items: center; justify-content: center;
-      width: 34px; height: 34px;
-      border: 1px solid var(--dark-border); color: var(--dark-muted);
-      transition: all 0.25s ease; font-size: 0.9rem;
-    }
-    .nav-social a:hover { background: var(--accent); border-color: var(--accent); color: var(--white); }
-    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
-    .hamburger span { display: block; width: 22px; height: 2px; background: rgba(255,255,255,0.7); transition: 0.25s ease; }
-
-    /* ═══ HERO ═══ */
-    #home-wrap { background: var(--dark); position: relative; overflow: hidden; }
-    #home-wrap::before {
-      content: ''; position: absolute; top: 0; right: 0;
-      width: 55%; height: 100%;
-      background: radial-gradient(ellipse 60% 70% at 80% 40%, rgba(192,98,42,0.09) 0%, transparent 65%);
-      pointer-events: none;
-    }
-    #home-wrap::after {
-      content: ''; position: absolute; inset: 0;
-      background-image:
-        linear-gradient(rgba(192,98,42,0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(192,98,42,0.06) 1px, transparent 1px);
-      background-size: 60px 60px;
-      pointer-events: none;
-      mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, black 20%, transparent 70%);
-      -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, black 20%, transparent 70%);
-    }
-
-    /* ═══ BUTTONS ═══ */
-    .btn {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      padding: 0.7rem 1.4rem;
-      font-family: var(--fb); font-size: 0.875rem; font-weight: 500;
-      cursor: pointer; transition: all 0.25s ease; border: 1.5px solid transparent;
-    }
-    .btn-primary { background: var(--accent); color: var(--white); }
-    .btn-primary:hover { background: #a8521f; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(192,98,42,0.38); }
-    .btn-ghost { background: transparent; color: rgba(255,255,255,0.65); border-color: rgba(255,255,255,0.14); }
-    .btn-ghost:hover { border-color: var(--accent-lit); color: var(--accent-lit); transform: translateY(-2px); }
-    .btn-outline { background: transparent; color: var(--ink); border-color: var(--border); }
-    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
-    .btn-sm { font-size: 0.82rem; padding: 0.55rem 1.1rem; }
-
-    /* ═══ SECTION SHARED ═══ */
-    .section-label {
-      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.18em;
-      text-transform: uppercase; color: var(--accent); margin-bottom: 0.4rem; display: block;
-    }
-    .section-label.on-dark { color: var(--accent-lit); }
-    .section-title {
-      font-family: var(--fd); font-size: clamp(1.9rem, 3.5vw, 2.7rem);
-      line-height: 1.1; letter-spacing: -0.022em; margin-bottom: 0.75rem;
-    }
-    .section-title.on-dark { color: var(--white); }
-    .section-divider { width: 40px; height: 3px; background: var(--accent); margin-bottom: 2.5rem; }
-
-    /* ═══ ABOUT ═══ */
-    #about-wrap::after {
-      background-image:
-        linear-gradient(rgba(192,98,42,0.07) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(192,98,42,0.07) 1px, transparent 1px) !important;
-      mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 75%) !important;
-      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 75%) !important;
-    }
-    .about-text p { color: var(--muted); margin-bottom: 1.1rem; font-size: 0.975rem; }
-    .about-text .hi { font-weight: 600; color: var(--ink); }
-    .about-tagline {
-      margin-top: 1.5rem; padding: 1rem 1.25rem;
-      background: var(--white); border-left: 3px solid var(--accent);
-      font-style: italic; color: var(--muted); font-size: 0.92rem;
-    }
-
-    /* ═══ SKILLS ═══ */
-    .skill-tag {
-      padding: 4px 12px; font-size: 0.78rem; font-weight: 500;
-      border: 1px solid var(--border); color: var(--ink); background: var(--paper);
-    }
-    .skill-tag.p { background: rgba(192,98,42,0.08); border-color: rgba(192,98,42,0.22); color: var(--accent); }
-
-    /* ═══ PROJECTS ═══ */
-    .tech-badge {
-      padding: 3px 10px; font-size: 0.73rem; font-weight: 600;
-      background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.5);
-      border: 1px solid rgba(255,255,255,0.1);
-    }
-    .project-link {
-      display: inline-flex; align-items: center; gap: 4px;
-      font-size: 0.78rem; font-weight: 600; color: var(--accent-lit); transition: opacity 0.25s ease;
-    }
-    .project-link:hover { opacity: 0.65; }
-
-    /* ═══ CONTACT ═══ */
-    .contact-card {
-      display: flex; align-items: flex-start; gap: 1rem;
-      background: var(--white); border: 1px solid var(--border);
-      padding: 1.1rem; transition: box-shadow 0.25s ease;
-    }
-    .contact-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
-    .contact-icon {
-      width: 38px; height: 38px;
-      background: var(--accent-dim); display: flex; align-items: center; justify-content: center;
-      color: var(--accent); flex-shrink: 0; font-size: 1rem;
-    }
-    .contact-card-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.2rem; }
-    .contact-card-value { font-size: 0.9rem; font-weight: 500; color: var(--ink); }
-    .contact-card-value a { color: var(--accent); }
-
-    /* ═══ FOOTER ═══ */
-    footer {
-      background: var(--dark); border-top: 1px solid var(--dark-border);
-      padding: 2.5rem 5%; text-align: center;
-    }
-    footer p { font-size: 0.78rem; color: #4a3f34; }
-    footer strong { color: var(--dark-muted); }
-
-    /* ═══ GRID OVERLAY ═══ */
-    .has-grid-light,
-    .has-grid-dark {
-      position: relative; overflow: hidden;
-    }
-    .has-grid-light::after,
-    .has-grid-dark::after {
-      content: ''; position: absolute; inset: 0;
-      background-size: 60px 60px;
-      pointer-events: none; z-index: 0;
-      mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, black 20%, transparent 70%);
-      -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, black 20%, transparent 70%);
-    }
-    .has-grid-light::after {
-      background-image:
-        linear-gradient(rgba(192,98,42,0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(192,98,42,0.04) 1px, transparent 1px);
-    }
-    .has-grid-dark::after {
-      background-image:
-        linear-gradient(rgba(192,98,42,0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(192,98,42,0.06) 1px, transparent 1px);
-    }
-    .has-grid-light > *,
-    .has-grid-dark > * {
-      position: relative; z-index: 1;
-    }
-
-    /* ═══ FLOATING BUTTONS ═══ */
-    .floating-btns {
-      position: fixed; bottom: 2rem; right: 2rem; z-index: 90;
-      display: flex; flex-direction: column; gap: 0.65rem; align-items: flex-end;
-    }
-    .float-btn {
-      display: flex; align-items: center; gap: 0;
-      width: 44px; height: 44px;
-      background: var(--accent); color: var(--white);
-      border: none; cursor: pointer; font-size: 1.1rem;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
-      transition: all 0.3s ease; overflow: hidden;
-      justify-content: center;
-    }
-    .float-btn:hover {
-      width: auto; padding: 0 1rem; gap: 0.5rem;
-      box-shadow: 0 6px 24px rgba(192,98,42,0.45);
-    }
-    .float-btn .float-label {
-      font-family: var(--fb); font-size: 0.78rem; font-weight: 600;
-      white-space: nowrap; max-width: 0; overflow: hidden;
-      transition: max-width 0.3s ease, opacity 0.2s ease; opacity: 0;
-    }
-    .float-btn:hover .float-label {
-      max-width: 150px; opacity: 1;
-    }
-    .float-btn.ghost {
-      background: var(--dark-card); border: 1px solid var(--dark-border);
-    }
-    .float-btn.ghost:hover {
-      background: var(--dark); border-color: var(--accent);
-    }
-    #backToTop {
-      opacity: 0; pointer-events: none; transform: translateY(10px);
-    }
-    #backToTop.visible {
-      opacity: 1; pointer-events: auto; transform: translateY(0);
-    }
-
-    /* ═══ ANIMATIONS ═══ */
-    .fade-in { opacity: 0; transform: translateY(16px); transition: opacity 0.55s ease, transform 0.55s ease; }
-    .fade-in.visible { opacity: 1; transform: none; }
-
-    /* ═══ RESPONSIVE ═══ */
-    @media (max-width: 768px) {
-      .nav-links {
-        display: none; position: fixed; top: 64px; left: 0; right: 0;
-        background: var(--dark); border-bottom: 1px solid var(--dark-border);
-        flex-direction: column; padding: 1.5rem 5%; gap: 1.25rem;
-      }
-      .nav-links.open { display: flex; }
-      .hamburger { display: flex; }
-      .nav-social { display: none; }
-      .about-grid { grid-template-columns: 1fr !important; }
-      .about-img { aspect-ratio: 3/2 !important; }
-      .skills-grid { grid-template-columns: repeat(2, 1fr) !important; }
-      .projects-grid { grid-template-columns: 1fr !important; }
-      .contact-grid { grid-template-columns: 1fr !important; }
-    }
-    @media (max-width: 480px) {
-      .skills-grid { grid-template-columns: 1fr !important; }
-    }
-  </style>
+  <!-- Gaya bersama -->
+  <link rel="stylesheet" href="css/style.css" />
 </head>
-<body>
+<body data-page="beranda">
 
+<script>
+  (function () {
+    var map = { 'about-wrap': 'tentang/', about: 'tentang/', skills: 'keahlian/', 'projects-wrap': 'proyek/', projects: 'proyek/', 'contact-wrap': 'kontak/', contact: 'kontak/' };
+    var t = map[location.hash.slice(1)];
+    if (t) location.replace(t);
+  })();
+</script>
 <!-- ═══ LOADING SPINNER ═══ -->
 <div id="loader" aria-label="Memuat halaman">
   <div class="loader-wrap">
@@ -423,16 +130,16 @@
 <!-- ═══ NAV ═══ -->
 <nav role="navigation" aria-label="Navigasi utama">
   <div class="nav-inner">
-    <a href="#home" class="nav-logo">
+    <a href="./" class="nav-logo">
       <img src="images/ester-numbre-vector.png" alt="" class="nav-avatar" width="40" height="40" />
       <span class="nav-logo-text">Ester<span>.</span></span>
     </a>
     <ul class="nav-links" id="navLinks">
-      <li><a href="#home">Beranda</a></li>
-      <li><a href="#about-wrap">Tentang</a></li>
-      <li><a href="#skills">Keahlian</a></li>
-      <li><a href="#projects-wrap">Proyek</a></li>
-      <li><a href="#contact-wrap">Kontak</a></li>
+      <li><a href="./" data-nav="beranda">Beranda</a></li>
+      <li><a href="tentang/" data-nav="tentang">Tentang</a></li>
+      <li><a href="keahlian/" data-nav="keahlian">Keahlian</a></li>
+      <li><a href="proyek/" data-nav="proyek">Proyek</a></li>
+      <li><a href="kontak/" data-nav="kontak">Kontak</a></li>
     </ul>
     <div class="nav-social">
       <a href="https://github.com/esternumbre" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
@@ -450,13 +157,28 @@
 
 <main>
 
-<!-- ═══ HERO ═══ -->
-<div id="home-wrap">
-  <h1 class="sr-only">Ester Numbre — Junior Web Developer &amp; Designer dari Jayapura, Papua</h1>
+<!-- ═══ BERANDA ═══ -->
+<div id="home-wrap" class="page">
+  <section id="home" class="page-inner max-w-[1200px] mx-auto px-[5%] py-12 relative z-10" aria-label="Beranda">
+    <div class="hero-grid grid grid-cols-[1fr_auto] gap-16 items-center mb-12">
+      <div>
+        <span class="hero-label">Junior Web Developer &amp; Designer</span>
+        <h1 class="hero-title">Halo, saya<br><span class="italic">Ester Numbre</span></h1>
+        <p class="hero-sub">Membangun solusi digital responsif dari Jayapura, Papua — menggabungkan kode, kreativitas, dan identitas lokal.</p>
+        <div class="hero-cta flex gap-3 flex-wrap">
+          <a href="proyek/" class="btn btn-primary"><i class="fa-solid fa-eye"></i> Lihat Karya</a>
+          <a href="kontak/" class="btn btn-ghost"><i class="fa-solid fa-paper-plane"></i> Hubungi Saya</a>
+        </div>
+      </div>
+      <div class="hero-image-wrap flex justify-center items-center pr-3">
+        <div class="hero-img-frame">
+          <img src="images/ester-numbre-vector.png" alt="Foto profil Ester Numbre, Junior Web Developer dan Graphic Designer dari Jayapura, Papua" width="260" height="320" loading="eager" />
+        </div>
+      </div>
+    </div>
 
-  <!-- ═══ CTA SURVEI AI (langsung di bagian atas) ═══ -->
-  <section id="home" class="max-w-[1200px] mx-auto px-[5%] pt-[104px] pb-16 relative z-10" aria-label="Ajakan mengisi survei AI">
-    <div class="survey-cta">
+    <!-- CTA survei AI -->
+    <div class="survey-cta" aria-label="Ajakan mengisi survei AI">
       <div class="survey-cta-icon" aria-hidden="true"><i class="fa-solid fa-square-poll-vertical"></i></div>
       <div class="survey-cta-text">
         <span class="section-label on-dark">Survei sedang berjalan</span>
@@ -469,233 +191,6 @@
       </div>
     </div>
   </section>
-</div>
-
-<!-- ═══ ABOUT ═══ -->
-<div id="about-wrap" class="has-grid-light" style="background:var(--cream);">
-  <div id="about" class="about-grid grid grid-cols-2 gap-16 items-start max-w-[1200px] mx-auto px-[5%] py-20">
-    <div>
-      <img src="images/ester-numbre-vector-2.png"
-           alt="Ester Numbre sedang bekerja"
-           class="about-img w-full object-cover aspect-[4/5]" loading="lazy" />
-    </div>
-    <div>
-      <span class="section-label">Tentang Saya</span>
-      <h2 class="section-title">Kode Bertemu<br><em>Kreativitas</em></h2>
-      <div class="section-divider" aria-hidden="true"></div>
-      <div class="about-text">
-        <p>Saya adalah <span class="hi">Junior Web Developer & Graphic Designer</span> berlatar belakang Sistem Informasi, berfokus pada pembangunan website responsif menggunakan HTML, CSS, dan JavaScript.</p>
-        <p>Melalui proyek unggulan saya, <span class="hi">Afro Noken</span>, saya mengintegrasikan desain identitas visual dengan pengembangan web untuk mengangkat produk lokal Papua ke ranah digital. Kombinasi coding, desain, dan eksplorasi AI adalah keunikan yang saya tawarkan.</p>
-      </div>
-      <div class="about-tagline">
-        "Mengubah ide menjadi solusi digital yang bermakna — satu baris kode, satu desain pada satu waktu."
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ═══ SKILLS (4 kolom, konten rata tengah) ═══ -->
-<div class="has-grid-light" style="background:var(--paper);">
-<section id="skills" class="max-w-[1200px] mx-auto px-[5%] py-20" aria-label="Keahlian">
-  <span class="section-label">Kemampuan</span>
-  <h2 class="section-title">Keahlian & Alat</h2>
-  <div class="section-divider" aria-hidden="true"></div>
-
-  <div class="skills-grid grid grid-cols-4 gap-5 fade-in">
-    <div class="bg-white border border-[--border] p-5 shadow-md text-center transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5">
-      <div class="text-[0.7rem] font-bold tracking-widest uppercase text-[--accent] mb-4 flex items-center justify-center gap-2">
-        <span class="w-4 h-0.5 bg-[--accent] inline-block"></span> Antarmuka
-      </div>
-      <div class="flex flex-wrap gap-1.5 justify-center">
-        <span class="skill-tag p">HTML5</span>
-        <span class="skill-tag p">CSS3</span>
-        <span class="skill-tag">JavaScript</span>
-        <span class="skill-tag">Responsive Design</span>
-      </div>
-    </div>
-    <div class="bg-white border border-[--border] p-5 shadow-md text-center transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5">
-      <div class="text-[0.7rem] font-bold tracking-widest uppercase text-[--accent] mb-4 flex items-center justify-center gap-2">
-        <span class="w-4 h-0.5 bg-[--accent] inline-block"></span> Alat Desain
-      </div>
-      <div class="flex flex-wrap gap-1.5 justify-center">
-        <span class="skill-tag p">Canva</span>
-        <span class="skill-tag">Figma</span>
-        <span class="skill-tag">Visual Identity</span>
-        <span class="skill-tag">Branding</span>
-      </div>
-    </div>
-    <div class="bg-white border border-[--border] p-5 shadow-md text-center transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5">
-      <div class="text-[0.7rem] font-bold tracking-widest uppercase text-[--accent] mb-4 flex items-center justify-center gap-2">
-        <span class="w-4 h-0.5 bg-[--accent] inline-block"></span> Pemrosesan
-      </div>
-      <div class="flex flex-wrap gap-1.5 justify-center">
-        <span class="skill-tag p">PHP</span>
-        <span class="skill-tag p">Laravel</span>
-        <span class="skill-tag p">MySQL</span>
-      </div>
-    </div>
-    <div class="bg-white border border-[--border] p-5 shadow-md text-center transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5">
-      <div class="text-[0.7rem] font-bold tracking-widest uppercase text-[--accent] mb-4 flex items-center justify-center gap-2">
-        <span class="w-4 h-0.5 bg-[--accent] inline-block"></span> Alat & Lainnya
-      </div>
-      <div class="flex flex-wrap gap-1.5 justify-center">
-        <span class="skill-tag">Git</span>
-        <span class="skill-tag p">GitHub</span>
-        <span class="skill-tag p">VS Code</span>
-        <span class="skill-tag p">AI Tools</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="flex gap-6 mt-5 text-[0.77rem] text-[--muted] justify-center">
-    <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[--accent] inline-block" aria-hidden="true"></span> Mahir</span>
-    <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[--border] inline-block" aria-hidden="true"></span> Cukup Mengenal</span>
-  </div>
-</section>
-</div>
-
-<!-- ═══ PROYEK ═══ -->
-<div id="projects-wrap" class="has-grid-dark" style="background:var(--dark);">
-  <section id="projects" class="max-w-[1200px] mx-auto px-[5%] py-20" aria-label="Portofolio proyek">
-    <span class="section-label on-dark text-center block">Karya</span>
-    <h2 class="section-title on-dark text-center">Proyek Saya</h2>
-    <div class="section-divider mx-auto" aria-hidden="true"></div>
-    <p class="text-[--dark-muted] mb-8 text-[0.925rem] text-center max-w-xl mx-auto">
-      Kumpulan proyek yang telah saya kerjakan, menggabungkan desain visual dan pengembangan web untuk solusi digital yang bermakna.
-    </p>
-
-    <div class="projects-grid grid grid-cols-3 gap-5">
-      <article class="fade-in flex flex-col border border-[--dark-border] overflow-hidden shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl" style="background:var(--dark-card);">
-        <div class="flex-1 min-h-[220px]">
-          <img src="images/Project/Project 3.png" alt="Screenshot Survei Penerapan AI (Artificial Intelligence) di Papua" class="w-full h-full object-cover object-top" loading="lazy" />
-        </div>
-        <div class="p-5">
-          <h3 class="text-lg text-white mb-1" style="font-family:var(--fd);">Survei Penerapan AI (Artificial Intelligence) di Papua</h3>
-          <p class="text-[0.84rem] text-[--dark-muted] mb-3 leading-relaxed">Survei daring 29 pertanyaan tentang penggunaan AI oleh warga Jayapura dan Papua, terhubung ke Google Sheets dengan laporan hasil berisi analisa dan diagram.</p>
-          <div class="flex flex-wrap gap-1.5 mb-3">
-            <span class="tech-badge">HTML5</span>
-            <span class="tech-badge">JavaScript</span>
-            <span class="tech-badge">Google Apps Script</span>
-          </div>
-          <div class="flex gap-3 pt-3 border-t border-[--dark-border]">
-            <a href="https://esternumbre.github.io/aisurvey/isi.html" target="_blank" rel="noopener noreferrer" class="project-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> Isi Survei</a>
-            <a href="https://esternumbre.github.io/aisurvey/" target="_blank" rel="noopener noreferrer" class="project-link"><i class="fa-solid fa-chart-column"></i> Hasil Survei</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="fade-in flex flex-col border border-[--dark-border] overflow-hidden shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl" style="background:var(--dark-card);">
-        <div class="flex-1 min-h-[220px]">
-          <img src="images/Project/Project 1.png" alt="Screenshot website Afro Noken" class="w-full h-full object-cover" loading="lazy" />
-        </div>
-        <div class="p-5">
-          <h3 class="text-lg text-white mb-1" style="font-family:var(--fd);">Afro Noken</h3>
-          <p class="text-[0.84rem] text-[--dark-muted] mb-3 leading-relaxed">Platform digital untuk mengangkat produk lokal Papua melalui identitas visual dan website responsif.</p>
-          <div class="flex flex-wrap gap-1.5 mb-3">
-            <span class="tech-badge">HTML5</span>
-            <span class="tech-badge">CSS3</span>
-            <span class="tech-badge">JavaScript</span>
-          </div>
-          <div class="flex gap-3 pt-3 border-t border-[--dark-border]">
-            <a href="https://esternumbre.github.io/Afro-Noken/" target="_blank" rel="noopener noreferrer" class="project-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> Demo Langsung</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="fade-in flex flex-col border border-[--dark-border] overflow-hidden shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl" style="background:var(--dark-card);">
-        <div class="flex-1 min-h-[220px]">
-          <img src="images/Project/Project 1.png" alt="Screenshot proyek Situs Satu Halaman" class="w-full h-full object-cover" loading="lazy" />
-        </div>
-        <div class="p-5">
-          <h3 class="text-lg text-white mb-1" style="font-family:var(--fd);">Situs Satu Halaman</h3>
-          <p class="text-[0.84rem] text-[--dark-muted] mb-3 leading-relaxed">Halaman arahan responsif dengan tampilan modern dan animasi CSS, dibangun menggunakan pendekatan mobile-first.</p>
-          <div class="flex flex-wrap gap-1.5 mb-3">
-            <span class="tech-badge">HTML5</span>
-            <span class="tech-badge">CSS3</span>
-            <span class="tech-badge">JS</span>
-          </div>
-          <div class="flex gap-3 pt-3 border-t border-[--dark-border]">
-            <a href="https://esternumbre.github.io/Afro-Noken/" target="_blank" rel="noopener noreferrer" class="project-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> Demo Langsung</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="fade-in flex flex-col border border-[--dark-border] overflow-hidden shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl" style="background:var(--dark-card);">
-        <div class="flex-1 min-h-[220px]">
-          <img src="https://esternumbre.github.io/images/Project/Project 2.png" alt="Screenshot proyek Website Pribadi" class="w-full h-full object-cover" loading="lazy" />
-        </div>
-        <div class="p-5">
-          <h3 class="text-lg text-white mb-1" style="font-family:var(--fd);">Website Pribadi</h3>
-          <p class="text-[0.84rem] text-[--dark-muted] mb-3 leading-relaxed">Website portofolio minimalis yang berfokus pada keterbacaan dan navigasi satu halaman yang mulus.</p>
-          <div class="flex flex-wrap gap-1.5 mb-3">
-            <span class="tech-badge">HTML5</span>
-            <span class="tech-badge">CSS3</span>
-            <span class="tech-badge">GitHub Pages</span>
-          </div>
-          <div class="flex gap-3 pt-3 border-t border-[--dark-border]">
-            <a href="https://esternumbre.github.io" target="_blank" rel="noopener noreferrer" class="project-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> Demo Langsung</a>
-          </div>
-        </div>
-      </article>
-    </div>
-  </section>
-</div>
-
-<!-- ═══ CONTACT (tanpa form, 2 baris x 3 kolom) ═══ -->
-<div id="contact-wrap" class="has-grid-light" style="background:var(--cream);">
-  <div class="max-w-[1200px] mx-auto px-[5%] py-20">
-    <span class="section-label text-center block">Kontak</span>
-    <h2 class="section-title text-center">Mari Bekerja<br><em>Sama</em></h2>
-    <div class="section-divider mx-auto" aria-hidden="true"></div>
-    <p class="text-[--muted] mb-8 text-[0.925rem] text-center max-w-xl mx-auto">
-      Terbuka untuk proyek freelance, kolaborasi, atau peluang kerja. Jangan ragu untuk menghubungi!
-    </p>
-
-    <div class="contact-grid grid grid-cols-3 gap-5">
-      <div class="contact-card shadow-md">
-        <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
-        <div>
-          <div class="contact-card-label">Email</div>
-          <div class="contact-card-value"><a href="mailto:zeravina00@gmail.com">zeravina00@gmail.com</a></div>
-        </div>
-      </div>
-      <div class="contact-card shadow-md">
-        <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
-        <div>
-          <div class="contact-card-label">Telepon</div>
-          <div class="contact-card-value"><a href="tel:+6281247797865">+62 812-4779-7865</a></div>
-        </div>
-      </div>
-      <div class="contact-card shadow-md">
-        <div class="contact-icon"><i class="fa-brands fa-github"></i></div>
-        <div>
-          <div class="contact-card-label">GitHub</div>
-          <div class="contact-card-value"><a href="https://github.com/esternumbre" target="_blank" rel="noopener noreferrer">github.com/esternumbre</a></div>
-        </div>
-      </div>
-      <div class="contact-card shadow-md">
-        <div class="contact-icon"><i class="fa-brands fa-whatsapp"></i></div>
-        <div>
-          <div class="contact-card-label">WhatsApp</div>
-          <div class="contact-card-value"><a href="https://wa.me/6281247797865" target="_blank" rel="noopener noreferrer">+62 812-4779-7865</a></div>
-        </div>
-      </div>
-      <div class="contact-card shadow-md">
-        <div class="contact-icon"><i class="fa-brands fa-linkedin-in"></i></div>
-        <div>
-          <div class="contact-card-label">LinkedIn</div>
-          <div class="contact-card-value"><a href="https://linkedin.com/in/esternumbre" target="_blank" rel="noopener noreferrer">in/esternumbre</a></div>
-        </div>
-      </div>
-      <div class="contact-card shadow-md">
-        <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
-        <div>
-          <div class="contact-card-label">Lokasi</div>
-          <div class="contact-card-value">Kota Jayapura, Papua</div>
-        </div>
-      </div>
-    </div>
-  </div>
 </div>
 
 </main>
@@ -731,64 +226,6 @@
   </button>
 </div>
 
-<script>
-  // ═══ Loading Spinner — hide after 2 seconds ═══
-  window.addEventListener('load', () => {
-    setTimeout(() => {
-      document.getElementById('loader').classList.add('hidden');
-    }, 2000);
-  });
-
-  // ═══ Hamburger menu ═══
-  const ham = document.getElementById('hamburger');
-  const navEl = document.getElementById('navLinks');
-  ham.addEventListener('click', () => {
-    const open = navEl.classList.toggle('open');
-    ham.setAttribute('aria-expanded', open);
-  });
-  navEl.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    navEl.classList.remove('open');
-    ham.setAttribute('aria-expanded', 'false');
-  }));
-
-  // ═══ Scroll-triggered fade-in ═══
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach((e, i) => {
-      if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 80);
-    });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
-
-  // ═══ Active nav link ═══
-  const NAV_IDS = ['home', 'about-wrap', 'skills', 'projects-wrap', 'contact-wrap'];
-  const navSections = NAV_IDS.map(id => document.getElementById(id)).filter(Boolean);
-  const anchors = document.querySelectorAll('.nav-links a');
-  const NAV_HEIGHT = 80;
-
-  function updateActiveNav() {
-    const scrollY = window.scrollY + NAV_HEIGHT + 1;
-    let cur = NAV_IDS[0];
-    navSections.forEach(sec => {
-      if (sec.getBoundingClientRect().top + window.scrollY <= scrollY) {
-        cur = sec.id;
-      }
-    });
-    anchors.forEach(a => {
-      a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
-    });
-  }
-
-  window.addEventListener('scroll', updateActiveNav, { passive: true });
-  updateActiveNav();
-
-  // ═══ Back to Top button ═══
-  const backBtn = document.getElementById('backToTop');
-  window.addEventListener('scroll', () => {
-    backBtn.classList.toggle('visible', window.scrollY > 400);
-  }, { passive: true });
-  backBtn.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-</script>
+<script src="js/main.js"></script>
 </body>
 </html>
