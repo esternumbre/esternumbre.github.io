@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!--
+  Gambar kartu proyek bermerek (1080×1350, rasio 4:5): gambar proyek ditambah logo "Ester." di kiri bawah
+  dan alamat web di kanan bawah. ?img= nama file gambar sumber di folder ini.
+  Render:
+    chrome --headless=new --hide-scrollbars --virtual-time-budget=6000 --window-size=1080,1350
+           --screenshot=card-<p>.png "file:///.../brand.html?img=<sumber>"
+  Lalu ubah ke JPG (card-<p>.jpg). Sumber: mockup-aisurvey.png, sagu-literasi.jpg, mockup-afronoken.png,
+  mockup-pribadi.png, mockup-nokensoft.png.
+-->
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600&family=DM+Serif+Display&display=swap" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; background: #16120e; }
+  #bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .shade {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 300px;
+    background: linear-gradient(to top, rgba(22,18,14,0.92) 0%, rgba(22,18,14,0.6) 45%, rgba(22,18,14,0) 100%);
+  }
+  .bar {
+    position: absolute; left: 56px; right: 56px; bottom: 52px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo { display: flex; align-items: center; gap: 22px; }
+  .avatar {
+    width: 96px; height: 96px; border-radius: 50%; object-fit: cover; object-position: center 20%;
+    background: #221b14; border: 3px solid #c0622a;
+  }
+  .name { font-family: 'DM Serif Display', serif; font-size: 64px; color: #ede9e2; letter-spacing: -0.02em; line-height: 1; }
+  .name span { color: #c0622a; }
+  .url {
+    display: flex; align-items: center; gap: 14px;
+    font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 34px; color: #ede9e2;
+  }
+  .url i { color: #c0622a; font-size: 34px; }
+</style>
+</head>
+<body>
+<img id="bg" alt="" />
+<div class="shade"></div>
+<div class="bar">
+  <div class="logo">
+    <img class="avatar" src="../ester-numbre-vector.png" alt="" />
+    <div class="name">Ester<span>.</span></div>
+  </div>
+  <div class="url"><i class="fa-solid fa-globe"></i> esternumbre.github.io</div>
+</div>
+<script>
+  document.getElementById('bg').src = new URLSearchParams(location.search).get('img') || 'sagu-literasi.jpg';
+</script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<!--
+  Sumber gambar mockup proyek (1080×1350, rasio 4:5). Layar laptop dan ponsel di mockup-template.png
+  diganti dengan tampilan website proyek (desktop 1440×900, ponsel 390×844) lewat iframe.
+  Render (perlu --allow-file-access-from-files agar template bisa dibaca canvas):
+    chrome --headless=new --allow-file-access-from-files --hide-scrollbars --virtual-time-budget=15000
+           --window-size=1080,1350 --screenshot=mockup-<p>.png "file:///.../mockup.html?p=<p>"
+  Proyek: aisurvey, afronoken, pribadi, nokensoft (nokensoft memakai screenshot nokensoft-desktop.png dan nokensoft-mobile.png).
+-->
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; }
+  body {
+    background:
+      radial-gradient(ellipse at 50% 50%, rgba(192,98,42,0.28) 0%, rgba(22,18,14,0) 62%),
+      linear-gradient(rgba(237,233,226,0.06) 1px, transparent 1px) 0 0 / 40px 40px,
+      linear-gradient(90deg, rgba(237,233,226,0.06) 1px, transparent 1px) 0 0 / 40px 40px,
+      #2a1f15;
+  }
+  /* Panggung seukuran template (1122×1402), diperkecil dan digeser agar perangkat di tengah */
+  #stage {
+    position: absolute; left: 0; top: 0; width: 1122px; height: 1402px;
+    transform-origin: 0 0; transform: translate(29px, -35px) scale(0.92);
+  }
+  .screen { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; background: #fff; }
+  .screen iframe, .screen img { border: 0; display: block; }
+  .screen img { object-fit: cover; object-position: top; }
+  #phone { border-radius: 46px; }
+  #frame { position: absolute; left: 0; top: 0; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="screen" id="laptop"><iframe scrolling="no" width="1440" height="900"></iframe></div>
+  <div class="screen" id="phone"><iframe scrolling="no" width="390" height="844"></iframe></div>
+  <canvas id="frame" width="1122" height="1402"></canvas>
+</div>
+<script>
+  var BASE = location.href.replace(/images\/Project\/mockup\.html.*$/, '');
+  var PROJECTS = {
+    aisurvey:  { desk: BASE + 'aisurvey/index.html?demo=1', mob: BASE + 'aisurvey/isi.html' },
+    afronoken: { desk: 'https://esternumbre.github.io/Afro-Noken/', mob: 'https://esternumbre.github.io/Afro-Noken/' },
+    pribadi:   { desk: BASE + 'index.html', mob: BASE + 'index.html' },
+    // nokensoft.com menolak iframe, jadi pakai screenshot (desktop 1920×1080, ponsel 374×851)
+    nokensoft: { deskImg: 'nokensoft-desktop.png', mobImg: 'nokensoft-mobile.png' }
+  };
+  var p = PROJECTS[new URLSearchParams(location.search).get('p')] || PROJECTS.pribadi;
+
+  // Sudut layar di template (TL, TR, BR, BL), diukur dari piksel mockup-template.png
+  var LAPTOP = [[329, 410], [1041, 451], [975, 915], [260, 843]];
+  var PHONE  = [[859, 589], [1082, 611], [1003, 1153], [783, 1121]];
+
+  // Homografi: persegi panjang w×h -> segi empat q, sebagai matrix3d CSS
+  function solve(A, b) {
+    var n = b.length;
+    for (var i = 0; i < n; i++) {
+      var m = i; for (var r = i + 1; r < n; r++) if (Math.abs(A[r][i]) > Math.abs(A[m][i])) m = r;
+      var t = A[i]; A[i] = A[m]; A[m] = t; t = b[i]; b[i] = b[m]; b[m] = t;
+      for (r = i + 1; r < n; r++) { var f = A[r][i] / A[i][i]; for (var c = i; c < n; c++) A[r][c] -= f * A[i][c]; b[r] -= f * b[i]; }
+    }
+    var x = new Array(n);
+    for (i = n - 1; i >= 0; i--) { var s = b[i]; for (c = i + 1; c < n; c++) s -= A[i][c] * x[c]; x[i] = s / A[i][i]; }
+    return x;
+  }
+  function warp(el, w, h, q) {
+    var src = [[0, 0], [w, 0], [w, h], [0, h]], A = [], b = [];
+    for (var i = 0; i < 4; i++) {
+      var x = src[i][0], y = src[i][1], u = q[i][0], v = q[i][1];
+      A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u);
+      A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v);
+    }
+    var k = solve(A, b);
+    el.style.width = w + 'px'; el.style.height = h + 'px';
+    el.style.transform = 'matrix3d(' + [k[0], k[3], 0, k[6], k[1], k[4], 0, k[7], 0, 0, 1, 0, k[2], k[5], 0, 1].join(',') + ')';
+  }
+  // Perbesar sedikit agar tidak ada celah di tepi layar
+  function grow(q, d) {
+    var cx = 0, cy = 0; q.forEach(function (pt) { cx += pt[0] / 4; cy += pt[1] / 4; });
+    return q.map(function (pt) { var dx = pt[0] - cx, dy = pt[1] - cy, l = Math.hypot(dx, dy); return [pt[0] + dx / l * d, pt[1] + dy / l * d]; });
+  }
+  function inside(q, x, y) {
+    var s = 0;
+    for (var i = 0; i < 4; i++) {
+      var a = q[i], c = q[(i + 1) % 4];
+      var cr = (c[0] - a[0]) * (y - a[1]) - (c[1] - a[1]) * (x - a[0]);
+      if (cr < 0) return false;
+    }
+    return true;
+  }
+
+  var lap = document.getElementById('laptop'), ph = document.getElementById('phone');
+  warp(lap, 1440, 900, grow(LAPTOP, 3));
+  warp(ph, 390, 844, grow(PHONE, 3));
+  // Isi layar: iframe ke situsnya, atau screenshot bila situs menolak iframe
+  function fill(screen, url, img, w, h) {
+    if (!img) { screen.querySelector('iframe').src = url; return; }
+    screen.innerHTML = '<img width="' + w + '" height="' + h + '" style="width:' + w + 'px;height:' + h + 'px" src="' + img + '">';
+  }
+  fill(lap, p.desk, p.deskImg, 1440, 900);
+  fill(ph, p.mob, p.mobImg, 390, 844);
+
+  // Template di atas, dengan piksel layarnya dibuat transparan
+  var img = new Image();
+  img.onload = function () {
+    var cv = document.getElementById('frame'), ctx = cv.getContext('2d');
+    ctx.drawImage(img, 0, 0);
+    var d = ctx.getImageData(0, 0, cv.width, cv.height), px = d.data;
+    var L = grow(LAPTOP, 4), P = grow(PHONE, 4);
+    for (var y = 380; y < 1170; y++) for (var x = 250; x < 1100; x++) {
+      if (!inside(L, x, y) && !inside(P, x, y)) continue;
+      var o = (y * cv.width + x) * 4, r = px[o], g = px[o + 1], bl = px[o + 2];
+      // Piksel layar template: kebiruan, atau terang (tepi anti-alias dan pantulan)
+      if ((bl > 150 && bl - r > 12) || r + g + bl > 330) px[o + 3] = 0;
+    }
+    ctx.putImageData(d, 0, 0);
+  };
+  img.src = 'mockup-template.png';
+</script>
+</body>
+</html>
